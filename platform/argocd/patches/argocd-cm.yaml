@@ -8,3 +8,16 @@ data:
   # Local account for the Homepage widget: API tokens only, no UI login.
   # Its rights are in argocd-rbac-cm.yaml.
   accounts.homepage: apiKey
+  # Public URL of the UI, used to build the OIDC redirect URI.
+  url: https://argocd.home.melvinhqb.com
+  # Log in with Authelia (platform/authelia). The client secret is read from
+  # the argocd-oidc-authelia Secret. The local admin account stays as a
+  # break-glass access.
+  oidc.config: |
+    name: Authelia
+    issuer: https://auth.home.melvinhqb.com
+    clientID: argocd
+    clientSecret: $argocd-oidc-authelia:clientSecret
+    requestedScopes: ["openid", "profile", "email", "groups"]
+    enableUserInfoGroups: true
+    userInfoPath: /api/oidc/userinfo

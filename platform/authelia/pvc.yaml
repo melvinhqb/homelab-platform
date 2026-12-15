@@ -1,0 +1,14 @@
+# SQLite database: second-factor registrations and OIDC state. Bound to one
+# node by local-path; not backed up until M6 (losing it means registering
+# the second factor again).
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: authelia-data
+  namespace: authelia
+spec:
+  accessModes: ["ReadWriteOnce"]
+  storageClassName: local-path
+  resources:
+    requests:
+      storage: 256Mi

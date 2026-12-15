@@ -4,6 +4,8 @@ metadata:
   name: argocd-rbac-cm
 data:
   # The homepage account can only read Applications (sync and health status).
+  # Members of the Authelia group `admins` are ArgoCD admins.
   policy.csv: |
     p, role:homepage, applications, get, */*, allow
     g, homepage, role:homepage
+    g, admins, role:admin

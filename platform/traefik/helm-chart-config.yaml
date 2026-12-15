@@ -17,3 +17,13 @@ spec:
               to: websecure
               scheme: https
               permanent: true
+    # Serve the read-only API on the internal `traefik` entry point (8080),
+    # never exposed on the LAN: the Homepage widget reads it through the
+    # traefik-api Service, without going through Authelia.
+    api:
+      insecure: true
+    providers:
+      kubernetesCRD:
+        # Lets IngressRoutes of any namespace use the Authelia middleware
+        # (authelia/forwardauth).
+        allowCrossNamespace: true

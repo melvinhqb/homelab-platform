@@ -2,11 +2,14 @@
 
 The web interfaces of the lab are reached by name, from any device of the home network, under `home.melvinhqb.com`:
 
-| Name | Serves | Defined in |
-| --- | --- | --- |
-| `home.melvinhqb.com` | Homepage | `platform/homepage/ingress.yaml` |
-| `argocd.home.melvinhqb.com` | ArgoCD UI | `platform/argocd/ingressroute.yaml` |
-| `traefik.home.melvinhqb.com` | Traefik dashboard (read-only) | `platform/traefik/` |
+| Name | Serves | Login | Defined in |
+| --- | --- | --- | --- |
+| `home.melvinhqb.com` | Homepage | Authelia | `platform/homepage/ingress.yaml` |
+| `auth.home.melvinhqb.com` | Authelia login portal | — | `platform/authelia/ingress.yaml` |
+| `argocd.home.melvinhqb.com` | ArgoCD UI | Authelia (OIDC) or local admin | `platform/argocd/ingressroute.yaml` |
+| `traefik.home.melvinhqb.com` | Traefik dashboard (read-only) | Authelia | `platform/traefik/` |
+
+See [Authelia](authelia.md) for the login.
 
 All of them are served in HTTPS with a trusted Let's Encrypt certificate; `http://` is redirected to `https://` (see [TLS](#tls)).
 

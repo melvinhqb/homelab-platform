@@ -1,0 +1,20 @@
+# The login portal: https://auth.home.melvinhqb.com (LAN only, Let's Encrypt
+# certificate from platform/tls). Not behind the forward-auth middleware.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: authelia
+  namespace: authelia
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: auth.home.melvinhqb.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: authelia
+                port:
+                  name: http
