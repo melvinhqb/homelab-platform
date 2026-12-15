@@ -1,0 +1,11 @@
+# The Proxmox host, by its DNS name (terraform/dns.tf): no LAN address in Git.
+apiVersion: v1
+kind: Service
+metadata:
+  name: proxmox
+spec:
+  type: ExternalName
+  externalName: pve-host.home.melvinhqb.com
+  ports:
+    - name: https
+      port: 8006

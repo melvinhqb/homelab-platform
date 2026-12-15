@@ -8,7 +8,8 @@ The web interfaces of the lab are reached by name, from any device of the home n
 | `auth.home.melvinhqb.com` | Authelia login portal | — | `platform/authelia/ingress.yaml` |
 | `argocd.home.melvinhqb.com` | ArgoCD UI | Authelia (OIDC) or local admin | `platform/argocd/ingressroute.yaml` |
 | `traefik.home.melvinhqb.com` | Traefik dashboard (read-only) | Authelia | `platform/traefik/` |
-| `pve.home.melvinhqb.com:8006` | Proxmox, served by the host itself (self-signed certificate) | Authelia (OIDC) or local accounts | `terraform/dns.tf` |
+| `pve.home.melvinhqb.com` | Proxmox, through Traefik | Authelia (OIDC) or local accounts | `platform/proxmox/` |
+| `pve-host.home.melvinhqb.com:8006` | Proxmox host directly, break-glass when the cluster is down (self-signed certificate) | Local accounts | `terraform/dns.tf` |
 
 See [Authelia](authelia.md) for the login.
 
@@ -16,7 +17,7 @@ All of them are served in HTTPS with a trusted Let's Encrypt certificate; `http:
 
 ## How it works
 
-[`terraform/dns.tf`](../../terraform/dns.tf) creates, for each k3s node, a Cloudflare record `*.home.melvinhqb.com` → the node's LAN address, plus one for `home.melvinhqb.com` itself (the wildcard does not cover it), the short address of Homepage, and one for `pve.home.melvinhqb.com`, which points at the Proxmox host instead of the nodes. Traefik, exposed by ServiceLB on every node, then routes each name to its service. A new service only needs an Ingress or IngressRoute with its `<name>.home.melvinhqb.com` host: the wildcard already covers it.
+[`terraform/dns.tf`](../../terraform/dns.tf) creates, for each k3s node, a Cloudflare record `*.home.melvinhqb.com` → the node's LAN address, plus one for `home.melvinhqb.com` itself (the wildcard does not cover it), the short address of Homepage, and one for `pve-host.home.melvinhqb.com`, which points at the Proxmox host instead of the nodes. Traefik forwards `pve.home.melvinhqb.com` to it, checking the host's certificate against the Proxmox cluster CA. Traefik, exposed by ServiceLB on every node, then routes each name to its service. A new service only needs an Ingress or IngressRoute with its `<name>.home.melvinhqb.com` host: the wildcard already covers it.
 
 - The records are **DNS only** (not proxied): Cloudflare cannot reach a private address.
 - They resolve from anywhere, but a private address only leads somewhere from the LAN. Nothing is exposed to the Internet.
