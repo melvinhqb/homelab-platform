@@ -1,0 +1,7 @@
+# Route to the dashboard of the Traefik bundled with k3s (installed by k3s,
+# not by ArgoCD: only this route is managed here).
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: kube-system
+resources:
+  - ingressroute.yaml

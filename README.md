@@ -149,6 +149,7 @@ platform/       everything ArgoCD deploys
 ├── apps/       one ArgoCD Application per component
 ├── argocd/     ArgoCD itself, with KSOPS for encrypted secrets
 ├── homepage/   LAN dashboard (Homepage), see docs/runbooks/homepage.md
+├── traefik-dashboard/ LAN route to the dashboard of the k3s Traefik
 └── sops-check/ smoke test: one SOPS-encrypted Secret
 apps/           application deployments (staging, production)
 docs/

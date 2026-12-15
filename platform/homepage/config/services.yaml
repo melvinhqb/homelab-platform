@@ -5,7 +5,8 @@
 # out of this public repository like the Ansible inventory.
 #
 # `namespace` + `app` show the state of the pods labelled
-# app.kubernetes.io/name=<app>. `siteMonitor` is checked from inside the cluster.
+# app.kubernetes.io/name=<app>, and `showStats` their CPU and memory.
+# `siteMonitor` is checked from inside the cluster.
 
 - Infrastructure:
     - Proxmox:
@@ -29,10 +30,11 @@
 - Platform:
     - ArgoCD:
         icon: argo-cd.svg
-        description: GitOps, open with `make argocd-ui`
-        href: https://localhost:8080
+        description: GitOps, deploys everything from Git
+        href: https://argocd.melvinhqb.com
         namespace: argocd
         app: argocd-server
+        showStats: true
         widget:
           type: argocd
           url: https://argocd-server.argocd.svc
@@ -42,14 +44,21 @@
     - Traefik:
         icon: traefik.svg
         description: Ingress controller bundled with k3s
+        href: http://traefik.melvinhqb.com
         namespace: kube-system
         app: traefik
+        showStats: true
+        widget:
+          type: traefik
+          # Reaches the API through the traefik Service (platform/traefik-dashboard).
+          url: http://traefik.kube-system.svc
     - Homepage:
         icon: homepage.svg
         description: This page
         href: https://github.com/melvinhqb/homelab-platform/tree/main/platform/homepage
         namespace: homepage
         app: homepage
+        showStats: true
 
 - Apps:
     - Shortlink:
@@ -58,9 +67,28 @@
         href: https://github.com/melvinhqb/shortlink
         namespace: shortlink
         app: shortlink
+        showStats: true
         siteMonitor: http://shortlink.shortlink.svc:8081/actuator/health
+        # Spring Boot Actuator, on the management port (never routed outside).
+        widgets:
+          - type: customapi
+            url: http://shortlink.shortlink.svc:8081/actuator/health
+            mappings:
+              - field: status
+                label: Health
+          - type: customapi
+            url: http://shortlink.shortlink.svc:8081/actuator/info
+            mappings:
+              - field:
+                  build: version
+                label: Version
+              - field:
+                  build: time
+                label: Built
+                format: relativeDate
     - PostgreSQL:
         icon: postgres.svg
         description: Shortlink database
         namespace: shortlink
         app: postgres
+        showStats: true
