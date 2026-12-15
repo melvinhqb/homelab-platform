@@ -127,6 +127,58 @@ input:focus-visible {
   padding: var(--m-space-5) var(--m-space-3) 0;
 }
 
+/* ---------- Top bar: log out, top right, first in the keyboard order.
+   Added by custom.js; the Session bookmark group is then hidden. */
+#inner_wrapper {
+  position: relative;
+}
+
+#mello-topbar {
+  position: absolute;
+  z-index: 30;
+  top: 0;
+  left: 0;
+  right: 0;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: var(--m-space-4) var(--m-space-5) 0;
+  display: flex;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+
+#mello-logout {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--m-space-2);
+  min-height: 40px;
+  padding: 0 14px;
+  background: var(--m-surface-0);
+  border: 1px solid var(--m-line);
+  border-radius: var(--m-radius-sm);
+  font: 500 14px/20px var(--m-sans);
+  color: var(--m-ink);
+  text-decoration: none;
+  transition: border-color 150ms ease, color 150ms ease;
+}
+
+#mello-logout:hover {
+  border-color: var(--m-accent);
+  color: var(--m-accent);
+}
+
+html.mello-logout-moved .bookmark-group:has(#logout) {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  #mello-topbar {
+    position: static;
+    padding: var(--m-space-3) var(--m-space-3) 0;
+  }
+}
+
 /* The quick launch overlay must not take a grid cell. */
 #inner_wrapper > .container > [role="dialog"] {
   position: absolute;
@@ -149,7 +201,7 @@ input:focus-visible {
     display: grid;
     grid-template-columns: 360px minmax(0, 1fr);
     grid-template-rows: auto 1fr auto;
-    padding: var(--m-space-6) var(--m-space-5) 0;
+    padding: 96px var(--m-space-5) 0;
   }
 
   #information-widgets {
@@ -402,7 +454,7 @@ input:focus-visible {
 }
 
 .information-widget-kubernetes .text-xs svg {
-  color: var(--m-ink-subtle);
+  color: var(--m-ink-muted);
 }
 
 /* Machine name, moved above its meters */
@@ -552,6 +604,10 @@ input:focus-visible {
   border-color: var(--m-ink-muted);
 }
 
+.service-card:focus-within {
+  border-color: var(--m-accent);
+}
+
 .service-title {
   align-items: center;
 }
@@ -620,7 +676,7 @@ input:focus-visible {
 }
 
 .service-block-label {
-  font: 600 11px/16px var(--m-sans) !important;
+  font: 600 12px/16px var(--m-sans) !important;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--m-ink-muted);
@@ -644,6 +700,21 @@ input:focus-visible {
 
 .service-tag .bg-orange-400 {
   background-color: var(--m-warn);
+}
+
+/* Not by colour alone: a service that is down or partly up gets a ring
+   around its dot, readable without telling blue from red. */
+.service-tag .bg-rose-500,
+.service-tag .bg-orange-400 {
+  box-shadow: 0 0 0 2px var(--m-surface-0), 0 0 0 3px var(--m-alert);
+}
+
+.service-tag .bg-orange-400 {
+  box-shadow: 0 0 0 2px var(--m-surface-0), 0 0 0 3px var(--m-warn);
+}
+
+#mello-status[data-state="attention"]::before {
+  box-shadow: 0 0 0 2px var(--m-surface-100), 0 0 0 3px var(--m-alert);
 }
 
 /* Widget errors: a quiet line instead of a red box, details one click away. */
@@ -752,8 +823,18 @@ input:focus-visible {
 }
 
 .bookmark-description {
-  font: 400 12px/20px var(--m-sans) !important;
-  color: var(--m-ink-subtle) !important;
+  font: 400 13px/20px var(--m-sans) !important;
+  color: var(--m-ink-muted) !important;
+}
+
+/* ---------- Motion: none for those who ask for less */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
 }
 
 /* ---------- Quick launch and footer */

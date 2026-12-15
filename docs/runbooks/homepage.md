@@ -20,14 +20,17 @@ The page wears Mello, the personal design system: cream paper, ink, one blue acc
 
 - **Left, "le carnet"**: "Bonjour, Melvin." ("Bonsoir" from 18:00), a sentence that says whether every service is up ("Tout est réveillé." or "Proxmox dort."), the clock, the date, the weather, the search, the cluster meters, then the bookmarks as a table of contents.
 - **Right, the services**, in numbered sections ("01 Infrastructure"), cards two by two, figures in an even grid.
-- **On a phone**, one column: the carnet, the services, the bookmarks last.
+- **Top right**, the log out button. It is the bookmark with `id: logout` in `bookmarks.yaml`, moved there by `custom.js` and placed first in the keyboard order; without the script it stays in the Session group.
+- **On a phone**, one column: log out, the carnet, the services, the bookmarks last.
+
+Accessibility rules the CSS keeps: text at least 4.5:1 on the paper (`ink-subtle` only for icons and chevrons), a visible focus outline on every link and field, a service that is down shown by a ring around its dot as well as its colour, the greeting exposed as the page heading, and no animation when the system asks for reduced motion.
 
 | File | Role |
 | --- | --- |
 | `settings.yaml` | Base: fixed light theme, `stone` palette, hairline cards, status dots, favicon. The bookmark groups stay out of `layout` so that they render apart and can move to the left column. |
 | `widgets.yaml` | Greeting, cluster meters, clock and date (two `datetime` widgets), weather (Open-Meteo), search |
 | `custom.css` | The layout and the Mello look. It repaints the `stone` palette with the Mello neutrals, so every Homepage text and hover follows. |
-| `custom.js` | The greeting by the hour and the status sentence, read from the status dots |
+| `custom.js` | The greeting by the hour, the status sentence read from the status dots, the log out button |
 
 **Weather**: no position is stored in this public repository. The browser asks for its location once per device (HTTPS only); the widget then shows the temperature and the sky. To use a fixed place instead, put `HOMEPAGE_VAR_WEATHER_LATITUDE` and `HOMEPAGE_VAR_WEATHER_LONGITUDE` in the secret and add `latitude` / `longitude` to the `openmeteo` widget.
 
