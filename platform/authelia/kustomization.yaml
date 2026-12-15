@@ -1,0 +1,26 @@
+# Authelia: single sign-on and two-factor authentication for the LAN names.
+# https://www.authelia.com — see docs/runbooks/authelia.md
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+# No global namespace: argocd-oidc.sops.yaml belongs to the argocd namespace.
+resources:
+  - namespace.yaml
+  - pvc.yaml
+  - deployment.yaml
+  - service.yaml
+  - ingress.yaml
+  - middleware.yaml
+configMapGenerator:
+  - name: authelia-config
+    namespace: authelia
+    files:
+      - config/configuration.yml
+generators:
+  - secret-generator.yaml
+labels:
+  - pairs:
+      app.kubernetes.io/name: authelia
+    includeSelectors: false
+images:
+  - name: ghcr.io/authelia/authelia
+    newTag: 4.39.28@sha256:bd97cff4fcbf715b5ff1f9ae286afbe6033afce385302520b0368122d43a6f54

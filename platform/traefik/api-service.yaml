@@ -1,0 +1,14 @@
+# In-cluster access to the Traefik API (entry point `traefik`, port 8080), for
+# the Homepage widget. ClusterIP only: not reachable from the LAN.
+apiVersion: v1
+kind: Service
+metadata:
+  name: traefik-api
+spec:
+  selector:
+    app.kubernetes.io/name: traefik
+    app.kubernetes.io/instance: traefik-kube-system
+  ports:
+    - name: traefik
+      port: 8080
+      targetPort: 8080

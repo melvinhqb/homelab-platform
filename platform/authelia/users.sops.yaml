@@ -1,0 +1,27 @@
+# Users of Authelia (file backend): password digest (argon2id), email, groups.
+# Edit with: sops platform/authelia/users.sops.yaml (see docs/runbooks/authelia.md)
+apiVersion: v1
+kind: Secret
+metadata:
+    name: authelia-users
+    namespace: authelia
+    annotations:
+        kustomize.config.k8s.io/needs-hash: "true"
+type: Opaque
+stringData:
+    users_database.yml: ENC[AES256_GCM,data:aN8qlHKvqIJMH8sQAh28Bo9Lhn9/Gsx2f/wKfklDIvE8tA2MmhFPlmrnLE0L6vWa7UP4o6I1zVlDxt2miyDsSsyUnR0LMOehMTeHpLiqzRNlOSi7o3TpQNVd7E057dOg4l81ADh4vYW1grp2ax6Ekw53mpx/K5W7g+fZAKpj5PAzgeTtzUkS3VYYDP5Ev/m0+dDAG6IRDo39L85f0d+1sKArncrQjKta+MT60VUj0ODs/9yBWarMdRWtwimOt+j1iN+okJBRtBKV+JOgSQ==,iv:8EewyAbY63L369vNl11UGIvbbdR5Qh5vYx/r5OFXAZM=,tag:SKZ46duvYgHfjQ6lbH8EHw==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBXazA0YVR1Vjd0QjU1Mnht
+            SnJTOXRoa3VlQld3SHZCemlUK0U0OGtmRnd3Cm1wNXVyYktGZjZxMGl4YVZUa2E3
+            T0szUlJ6REtZS29GbDRBamF4YUYrNVUKLS0tIG9MVmUydDNSNUJRVUpGZ1J3cElw
+            Z1JMdnF3ZVBrdC8vd1pud044T2EwQjgKW+rcnWfVf50fwyXznFNXyPlLCa6wuBJd
+            RL7JzT7lAiXVcOOMMMsB2u5wkChLvOWX/pmELA1tJjga06djEd6Opg==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1neps2jk3audtx6hk4crqnf3qa03kmrxpcet0du4cqsp77svf69es6n4v6m
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-15T13:54:44Z"
+    mac: ENC[AES256_GCM,data:OOwloR0o8mmm5mLbnUT6OADOLIOmKuMt4OiNVvLAkwopCXr3xOerGfsznQbD/Ta3OSF4gRm3JZHfivtlYI6D1fuJeoqhLgrxvC2LdJwAYNZycq6m4yjjmzNJmDkL0iJ0Zm5RO2JsqQbAssTE72zBbdAw5V/7IWbfLso3Y7uSbO0=,iv:H5XOcdGTRFr3jWFOqurVFDIAqG01jcy/fOFvaCfu2uA=,tag:C6wPdpcGU1muu6NwnKIK+g==,type:str]
+    version: 3.13.3

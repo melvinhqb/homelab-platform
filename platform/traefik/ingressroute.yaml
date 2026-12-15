@@ -1,6 +1,4 @@
-# Traefik dashboard and API, read-only, on the LAN: https://traefik.home.melvinhqb.com
-# The second host lets the Homepage widget reach the API from inside the
-# cluster, through the traefik Service.
+# Traefik dashboard, read-only, behind Authelia: https://traefik.home.melvinhqb.com
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
@@ -9,7 +7,10 @@ spec:
   entryPoints: ["websecure"]
   routes:
     - kind: Rule
-      match: Host(`traefik.home.melvinhqb.com`) || Host(`traefik.kube-system.svc`)
+      match: Host(`traefik.home.melvinhqb.com`)
+      middlewares:
+        - name: forwardauth
+          namespace: authelia
       services:
         - name: api@internal
           kind: TraefikService

@@ -50,8 +50,16 @@
         showStats: true
         widget:
           type: traefik
-          # Reaches the API through the traefik Service (platform/traefik).
-          url: https://traefik.kube-system.svc
+          # In-cluster API Service (platform/traefik), not behind Authelia.
+          url: http://traefik-api.kube-system.svc:8080
+    - Authelia:
+        icon: authelia.svg
+        description: Single sign-on and second factor
+        href: https://auth.home.melvinhqb.com
+        namespace: authelia
+        app: authelia
+        showStats: true
+        siteMonitor: http://authelia.authelia.svc/api/health
     - Homepage:
         icon: homepage.svg
         description: This page
