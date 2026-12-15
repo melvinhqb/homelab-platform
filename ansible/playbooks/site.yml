@@ -9,6 +9,13 @@
         delay: 5
         timeout: 300
 
+    # A new VM runs cloud-init, then apt-daily, at first boot: both hold the
+    # dpkg lock that the apt tasks need.
+    - name: Wait until cloud-init has finished
+      ansible.builtin.command: cloud-init status --wait
+      changed_when: false
+      failed_when: false
+
     - name: Gather facts
       ansible.builtin.setup:
   roles:
