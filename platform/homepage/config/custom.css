@@ -1,1 +1,277 @@
-/* Custom styles. Reference: https://gethomepage.dev/configs/custom-css-js/ */
+/*
+ * Mello look for Homepage, theme "Encre" (dark). Reference:
+ * https://gethomepage.dev/configs/custom-css-js/
+ *
+ * Styling only: the layout and the content stay in settings.yaml,
+ * services.yaml, bookmarks.yaml and widgets.yaml. Values are the Mello
+ * tokens. Prefer the stable hooks (ids, service-*, bookmark-*,
+ * information-widget-*) to the Tailwind classes, which change between
+ * Homepage versions.
+ *
+ * Mello rules kept here: one colour (the ink blue), hairlines instead of
+ * shadows, serif for titles, sans for text, mono for figures, sharp corners
+ * (6px at most). Logos keep their colours (a choice of this page).
+ *
+ * This file is public even when Homepage auth is on: no secret, no URL.
+ */
+
+/* ---------- Fonts, served from ../mello/ (mounted on /app/public/mello).
+   IBM Plex Mono ships with Homepage (font: plexData in settings.yaml). */
+@font-face {
+  font-family: "Source Serif 4";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("/mello/source-serif-4-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("/mello/ibm-plex-sans-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url("/mello/ibm-plex-sans-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("/mello/ibm-plex-sans-latin-600-normal.woff2") format("woff2");
+}
+
+/* ---------- Mello tokens, theme Encre. Prefixed --m-: Tailwind owns
+   --color-*, --font-* and --text-*. */
+:root {
+  --m-surface-0: #121419;
+  --m-surface-100: #17191f;
+  --m-surface-200: #22252d;
+  --m-line: #353841;
+  --m-ink: #ece8e1;
+  --m-ink-muted: #a9abb3;
+  --m-ink-subtle: #8a8d96;
+  --m-accent: #86b8dc;
+  --m-accent-strong: #aacde8;
+  --m-accent-soft: #1d3448;
+  /* Status only, never decoration: a service that is down. */
+  --m-alert: #e0897c;
+
+  --m-radius-sm: 3px;
+  --m-radius-md: 6px;
+
+  --m-serif: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
+  --m-sans: "IBM Plex Sans", "Segoe UI", Calibri, system-ui, sans-serif;
+}
+
+/* The zinc palette (settings.yaml), repainted with the Encre neutrals: every
+   theme-* class of Homepage (texts, hovers, scrollbars, mdi icons) follows.
+   In dark mode 800 is the page, 200 the text, 300 the secondary text. */
+html.theme-zinc {
+  --color-50: 245 242 236;
+  --color-100: 236 232 225;
+  --color-200: 236 232 225;
+  --color-300: 169 171 179;
+  --color-400: 138 141 150;
+  --color-500: 110 113 122;
+  --color-600: 72 75 84;
+  --color-700: 53 56 65;
+  --color-800: 23 25 31;
+  --color-900: 18 20 25;
+  --color-logo-start: 169 171 179;
+  --color-logo-stop: 53 56 65;
+}
+
+html,
+body {
+  font-family: var(--m-sans);
+  color: var(--m-ink);
+}
+
+::selection {
+  background: var(--m-accent-soft);
+  color: var(--m-ink);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--m-accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Top bar: monogram, search, weather */
+.information-widget-logo img {
+  width: 40px !important;
+  height: 40px !important;
+}
+
+.information-widget-search input {
+  font-family: var(--m-sans);
+  font-size: 14px;
+  background: var(--m-surface-0) !important;
+  /* ink-subtle, not line: a field's edge needs 3:1 (WCAG 1.4.11). */
+  border: 1px solid var(--m-ink-subtle);
+  border-radius: var(--m-radius-sm);
+  color: var(--m-ink) !important;
+}
+.information-widget-search input::placeholder {
+  color: var(--m-ink-muted) !important;
+}
+.information-widget-search input:focus,
+.information-widget-search input:focus-visible {
+  /* The field has focus on load (widgets.yaml): one accent hairline is
+     enough, no ring and no outline on top. */
+  border-color: var(--m-accent);
+  outline: none;
+  box-shadow: none !important;
+  --tw-ring-color: transparent !important;
+}
+.information-widget-search button {
+  border-radius: 0 var(--m-radius-sm) var(--m-radius-sm) 0;
+}
+
+.information-widget-openmeteo-location-button .primary-text,
+.information-widget-openmeteo .primary-text {
+  color: var(--m-ink) !important;
+}
+.information-widget-openmeteo-location-button .secondary-text,
+.information-widget-openmeteo .secondary-text,
+.information-widget-icon {
+  color: var(--m-ink-muted) !important;
+}
+
+/* ---------- Air between sections (space-3 on top of Homepage's own gap).
+   Every bookmark group gets it, so that they stay aligned on one line. */
+.services-group + .services-group,
+.bookmark-group {
+  margin-top: 16px;
+}
+
+/* ---------- Group titles: serif (h2) for services, label for bookmarks */
+.service-group-name {
+  font-family: var(--m-serif);
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 600;
+  color: var(--m-ink) !important;
+}
+
+.bookmark-group-name {
+  font-family: var(--m-sans);
+  font-size: 12px !important;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--m-accent) !important;
+}
+
+/* Group icons: the one place the accent marks a section. */
+.service-group-icon > div,
+.bookmark-group-icon > div {
+  background: var(--m-accent) !important;
+}
+.service-group-icon {
+  width: 22px !important;
+  height: 22px !important;
+}
+.bookmark-group-icon {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+/* ---------- Cards: surface-0 on the page, a hairline, no shadow */
+.service-card,
+.bookmark a {
+  background: var(--m-surface-0) !important;
+  box-shadow: inset 0 0 0 1px var(--m-line) !important;
+  border-radius: var(--m-radius-md) !important;
+}
+.service-card:hover,
+.bookmark a:hover {
+  background: var(--m-surface-200) !important;
+}
+
+.service-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--m-ink);
+}
+.service-description {
+  font-size: 13px;
+  font-weight: 400 !important;
+  color: var(--m-ink-muted) !important;
+}
+
+/* Figures: mono value, label in small caps, in a recessed block. */
+.service-block {
+  background: var(--m-surface-100) !important;
+  border-radius: var(--m-radius-sm) !important;
+}
+.service-block-value {
+  color: var(--m-ink);
+}
+.service-block-label {
+  font-family: var(--m-sans);
+  letter-spacing: 0.08em;
+  color: var(--m-ink-muted);
+  opacity: 1 !important;
+}
+
+/* Logos keep their own colours; mdi icons (no colours of their own) in grey. */
+.service-icon > div,
+.bookmark-icon > div > div {
+  background: var(--m-ink-muted) !important;
+}
+
+/* ---------- Status: up in the accent, down in the alert colour, with a
+   ring so that the state does not rest on the colour alone. */
+.site-monitor-status [class*="bg-emerald"],
+.site-monitor-status [class*="bg-green"],
+.service-tags [class*="bg-emerald"],
+.service-tags [class*="bg-green"] {
+  background: var(--m-accent) !important;
+}
+.site-monitor-status [class*="bg-rose"],
+.site-monitor-status [class*="bg-red"],
+.service-tags [class*="bg-rose"],
+.service-tags [class*="bg-red"] {
+  background: transparent !important;
+  box-shadow: inset 0 0 0 2px var(--m-alert);
+}
+
+/* Pod state not known yet (no metrics): ink-subtle instead of white at 20 %,
+   which was 1.7:1 on the card. */
+.service-tags [class*="opacity-20"] {
+  background: var(--m-ink-subtle) !important;
+  opacity: 1 !important;
+}
+
+/* ---------- Bookmarks: name in ink, domain in mono, quiet icon cell */
+.bookmark-icon {
+  background: transparent !important;
+  border-right: 1px solid var(--m-line);
+}
+.bookmark-name {
+  font-size: 13px !important;
+  font-weight: 500;
+  color: var(--m-ink);
+}
+.bookmark-description {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 12px !important;
+  color: var(--m-ink-muted) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

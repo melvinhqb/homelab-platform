@@ -5,7 +5,7 @@
 # out of this public repository like the Ansible inventory.
 #
 # `namespace` + `app` show the state of the pods labelled
-# app.kubernetes.io/name=<app>, and `showStats` their CPU and memory.
+# app.kubernetes.io/name=<app>, with their CPU and memory (showStats in settings.yaml).
 # `siteMonitor` is checked from inside the cluster.
 
 - Infrastructure:
@@ -36,7 +36,6 @@
         href: https://argocd.home.melvinhqb.com/auth/login?return_url=https%3A%2F%2Fargocd.home.melvinhqb.com%2Fapplications
         namespace: argocd
         app: argocd-server
-        showStats: true
         widget:
           type: argocd
           url: https://argocd-server.argocd.svc
@@ -49,18 +48,18 @@
         href: https://traefik.home.melvinhqb.com
         namespace: kube-system
         app: traefik
-        showStats: true
         widget:
           type: traefik
           # In-cluster API Service (platform/traefik), not behind Authelia.
           url: http://traefik-api.kube-system.svc:8080
     - Authelia:
-        icon: authelia.svg
+        # White version (selfh.st icons): the colour logo is dark navy, 1.4:1
+        # on the dark page.
+        icon: sh-authelia-light.svg
         description: Single sign-on, second factor, log out
         href: https://auth.home.melvinhqb.com
         namespace: authelia
         app: authelia
-        showStats: true
         siteMonitor: http://authelia.authelia.svc/api/health
     - Homepage:
         icon: homepage.png
@@ -68,7 +67,6 @@
         href: https://github.com/melvinhqb/homelab-platform/tree/main/platform/homepage
         namespace: homepage
         app: homepage
-        showStats: true
 
 - Apps:
     - Shortlink:
@@ -77,7 +75,6 @@
         href: https://github.com/melvinhqb/shortlink
         namespace: shortlink
         app: shortlink
-        showStats: true
         siteMonitor: http://shortlink.shortlink.svc:8081/actuator/health
         # Spring Boot Actuator, on the management port (never routed outside).
         widgets:
@@ -101,4 +98,3 @@
         description: Shortlink database
         namespace: shortlink
         app: postgres
-        showStats: true

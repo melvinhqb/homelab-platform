@@ -6,9 +6,15 @@
 | --- | --- |
 | `config/services.yaml` | Service tiles, with their widgets and pod states |
 | `config/bookmarks.yaml` | Plain links |
-| `config/widgets.yaml` | Top bar: cluster resources, date, search |
-| `config/settings.yaml` | Title, theme, layout of the groups |
+| `config/widgets.yaml` | Top bar: logo, search, local weather |
+| `config/settings.yaml` | Title, theme, fonts, card style, order and layout of the groups |
+| `config/custom.css` | The Mello look (theme Encre): colours, fonts, hairlines |
+| `mello/` | Mello fonts and monogram, served under `/mello/` |
 | `secret.sops.yaml` | `HOMEPAGE_VAR_*` values: API tokens and LAN addresses |
+
+**Look**: the page follows the Mello design system, dark theme "Encre". `custom.css` only styles: it repaints the `zinc` palette with the Mello neutrals, sets Source Serif 4 for the service groups, IBM Plex Sans for the text and IBM Plex Mono for the figures, draws cards with a hairline and no shadow, keeps the ink blue as the only colour (group icons, bookmark headings, services that are up). Technology logos keep their colours. The layout stays in `settings.yaml`.
+
+**Weather**: no position is stored in this public repository. The browser asks for its location once per device (HTTPS only), then the Open-Meteo widget shows the local temperature and sky.
 
 Every change to `config/` produces a new ConfigMap name, so ArgoCD rolls the pod out as soon as the change is merged.
 
@@ -81,6 +87,7 @@ Render the page from the working copy before opening a PR. The Kubernetes widget
 ```bash
 docker run --rm -p 127.0.0.1:3000:3000 \
   -v "$PWD/platform/homepage/config:/app/config" \
+  -v "$PWD/platform/homepage/mello:/app/public/mello:ro" \
   -e HOMEPAGE_ALLOWED_HOSTS=localhost:3000 \
   ghcr.io/gethomepage/homepage:v2.10.0
 ```

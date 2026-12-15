@@ -1,31 +1,62 @@
 # Look and layout of the page. Reference: https://gethomepage.dev/configs/settings/
+# Only built-in settings: no custom.css / custom.js.
 title: Homelab
-favicon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/homepage.png
-theme: dark
-color: slate
-headerStyle: boxed
-statusStyle: dot
-hideVersion: true
+description: Proxmox, k3s and ArgoCD, deployed from Git
+# Mello monogram (../mello/, mounted on /app/public/mello).
+favicon: /mello/favicon.svg
 language: fr
-# Groups not listed here keep the default style.
+
+# Look
+theme: dark
+color: zinc
+# Manrope for text, IBM Plex Mono for the figures.
+font: plexData
+iconStyle: theme
+cardStyle: hairline
+blockStyle: refined
+# No box or underline around the group titles and the top bar.
+headerStyle: clean
+statusStyle: dot
+useEqualHeights: true
+# A small page: groups always stay open.
+disableCollapse: true
+
+# CPU and memory of the pods on every tile that has `namespace` + `app`.
+showStats: true
+
+# Links open in a new tab (Homepage's default), except Log out (bookmarks.yaml).
+hideVersion: true
+disableUpdateCheck: true
+disableIndexing: true
+
+# Type anywhere on the page to search the tiles, the bookmarks and the web.
+quicklaunch:
+  provider: duckduckgo
+  searchDescriptions: true
+  showSearchSuggestions: true
+  # No keyboard on a phone: a button opens it.
+  mobileButtonPosition: bottom-right
+
+# Order of the page, top to bottom: service groups, then bookmark groups.
+# Service groups are full-width rows; bookmark groups share one line.
 layout:
   Infrastructure:
     icon: mdi-server-network
     style: row
-    columns: 3
+    columns: 2
   Platform:
     icon: mdi-kubernetes
     style: row
-    columns: 3
+    columns: 4
   Apps:
     icon: mdi-application-brackets
     style: row
-    columns: 3
-  Session:
-    icon: mdi-account-circle
+    columns: 2
   Code:
     icon: mdi-github
-  Cloud:
-    icon: mdi-cloud-outline
   Docs:
     icon: mdi-book-open-variant
+  Cloud:
+    icon: mdi-cloud-outline
+  Session:
+    icon: mdi-account-circle

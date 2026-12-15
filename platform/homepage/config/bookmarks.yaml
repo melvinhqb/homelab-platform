@@ -1,4 +1,6 @@
 # Plain links. Reference: https://gethomepage.dev/configs/bookmarks/
+# The page is dark: use the -light icon of a black logo (GitHub, Docker),
+# or it disappears on the background.
 
 # Ends the Authelia session: Homepage, Traefik and every service behind
 # Authelia are logged out. ArgoCD keeps its own session until its token
@@ -6,20 +8,22 @@
 - Session:
     - Log out:
         - icon: mdi-logout
+          # Same tab: Authelia logs out, then comes back to this page.
+          target: _self
           href: https://auth.home.melvinhqb.com/logout?rd=https%3A%2F%2Fhome.melvinhqb.com%2F
 
 - Code:
     - homelab-platform:
-        - icon: github.svg
+        - icon: github-light.svg
           href: https://github.com/melvinhqb/homelab-platform
     - shortlink:
-        - icon: github.svg
+        - icon: github-light.svg
           href: https://github.com/melvinhqb/shortlink
     - Pull requests:
         - icon: mdi-source-pull
           href: https://github.com/pulls
     - Actions:
-        - icon: github.svg
+        - icon: github-light.svg
           href: https://github.com/melvinhqb/homelab-platform/actions
     - Packages (GHCR):
         - icon: mdi-package-variant-closed
@@ -30,7 +34,7 @@
         - icon: cloudflare.svg
           href: https://dash.cloudflare.com
     - Docker Hub:
-        - icon: docker.svg
+        - icon: docker-light.svg
           href: https://hub.docker.com
 
 - Docs:
