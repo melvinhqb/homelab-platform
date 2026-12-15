@@ -15,15 +15,16 @@ SOPS_AGE_KEY_FILE ?= $(HOME)/.config/sops/age/keys.txt
 TERRAFORM     = test -f $(TF_ENV) || { echo "Missing $(TF_ENV) (Proxmox credentials)"; exit 1; }; \
                 set -a && . ./$(TF_ENV) && set +a && terraform -chdir=$(TF_DIR)
 
-.PHONY: help rebuild tf-apply proxmox-sso destroy inventory known-hosts-reset ansible bootstrap sops-key argocd-ui tf-check ansible-check platform-check
+.PHONY: help rebuild tf-apply proxmox-sso destroy inventory known-hosts-reset ansible bootstrap sops-key state-export state-restore status homepage-argocd-token argocd-ui tf-check ansible-check platform-check
 
-rebuild: ## Recreate the whole platform: VMs, inventory, k3s, then ArgoCD (AUTO_APPROVE=1 to skip the prompt)
+rebuild: ## Recreate the whole platform: VMs, k3s, ArgoCD, saved state, then check every service (AUTO_APPROVE=1 to skip the prompt)
 	$(TERRAFORM) init -input=false
 	$(TERRAFORM) apply $(if $(AUTO_APPROVE),-auto-approve)
 	$(MAKE) inventory known-hosts-reset ansible
 	$(KUBECTL) wait --for=condition=Ready nodes --all --timeout=180s
 	$(KUBECTL) get nodes -o wide
 	$(MAKE) bootstrap
+	KUBECONFIG=$(KUBECONFIG_PATH) ./scripts/platform-status.sh --wait
 
 tf-apply: ## Apply the Terraform configuration (VMs and LAN DNS records), showing the plan first
 	$(TERRAFORM) init -input=false
@@ -36,11 +37,16 @@ proxmox-sso: ## Configure Authelia single sign-on on the Proxmox host (realm, ad
 	{ printf 'CLIENT_SECRET=%s\n' "$$secret"; cat scripts/proxmox-sso.sh; } | \
 		ssh root@$$host 'read -r line; export "$$line"; bash -s'
 
-destroy: ## Destroy every VM of the cluster and the LAN DNS records (always asks for confirmation)
+destroy: ## Destroy every VM of the cluster and the LAN DNS records (checks state/ first, always asks for confirmation)
+	@KUBECONFIG=$(KUBECONFIG_PATH) ./scripts/state-export.sh --check >/dev/null 2>&1; rc=$$?; \
+	if [ $$rc -eq 1 ] && [ -z "$(FORCE)" ]; then \
+		echo "state/ is out of date: the rebuild would lose tokens, certificate or second factors."; \
+		echo "Run make state-export first (and commit state/), or make destroy FORCE=1 to go on anyway."; exit 1; \
+	elif [ $$rc -eq 2 ]; then echo "Cluster unreachable: state/ not checked, it stays as last exported."; fi
 	$(TERRAFORM) destroy
 
 help: ## Show available targets
-	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-18s %s\n", $$1, $$2}'
+	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-22s %s\n", $$1, $$2}'
 
 inventory: ## Generate the Ansible inventory from Terraform outputs (git-ignored)
 	terraform -chdir=$(TF_DIR) output -raw ansible_inventory > $(INVENTORY)
@@ -52,9 +58,9 @@ known-hosts-reset: ## Forget the SSH host keys of the VMs (after they were recre
 ansible: ## Configure the VMs and install k3s
 	cd $(ANSIBLE_DIR) && ansible-playbook playbooks/site.yml
 
-bootstrap: ## Install ArgoCD, load the SOPS key, then hand over to the root app (idempotent)
+bootstrap: ## Install ArgoCD, load the SOPS key and state/, then hand over to the root app (idempotent)
 	$(KUBECTL) create namespace argocd --dry-run=client -o yaml | $(KUBECTL) apply -f -
-	$(MAKE) sops-key
+	$(MAKE) sops-key state-restore
 	$(KUBECTL) apply --server-side --force-conflicts -k platform/argocd
 	$(KUBECTL) -n argocd rollout status deploy/argocd-repo-server --timeout=300s
 	$(KUBECTL) -n argocd rollout status deploy/argocd-server --timeout=300s
@@ -65,6 +71,18 @@ sops-key: ## Load the age private key into the cluster, so ArgoCD can decrypt se
 	@test -f $(SOPS_AGE_KEY_FILE) || { echo "Missing age key $(SOPS_AGE_KEY_FILE) (see docs/runbooks/sops-age.md)"; exit 1; }
 	@$(KUBECTL) -n argocd create secret generic sops-age \
 		--from-file=keys.txt=$(SOPS_AGE_KEY_FILE) --dry-run=client -o yaml | $(KUBECTL) apply -f -
+
+state-export: ## Save what a rebuild must keep (ArgoCD tokens, certificate, Authelia second factors) into state/, encrypted
+	KUBECONFIG=$(KUBECONFIG_PATH) ./scripts/state-export.sh
+
+state-restore: ## Load state/ into a new cluster (run by bootstrap; never overwrites live objects)
+	KUBECONFIG=$(KUBECONFIG_PATH) ./scripts/state-restore.sh
+
+status: ## Check every service from this workstation and say what to do for each problem
+	@KUBECONFIG=$(KUBECONFIG_PATH) ./scripts/platform-status.sh
+
+homepage-argocd-token: ## Create a new ArgoCD token for the Homepage widget, written encrypted into its secret
+	KUBECONFIG=$(KUBECONFIG_PATH) ./scripts/homepage-argocd-token.sh
 
 argocd-ui: ## Print the ArgoCD admin password and open the UI on https://localhost:8080
 	@printf "admin password: "; $(KUBECTL) -n argocd get secret argocd-initial-admin-secret \

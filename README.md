@@ -103,11 +103,24 @@ It runs, in order, and stops at the first error:
 3. `make known-hosts-reset`: forgets the SSH host keys of the recreated VMs.
 4. `make ansible`: waits for the VMs to accept SSH, hardens them, installs k3s and writes the kubeconfig to `~/.kube/homelab.yaml`.
 5. `kubectl wait`: fails unless every node is `Ready` within 3 minutes, then lists the nodes.
-6. `make bootstrap`: loads the age key into the cluster, installs ArgoCD and creates the root application. From then on, ArgoCD deploys everything under [`platform/apps/`](platform/apps/) from the `main` branch.
+6. `make bootstrap`: loads the age key and the [saved state](state/) into the cluster, installs ArgoCD and creates the root application. From then on, ArgoCD deploys everything under [`platform/apps/`](platform/apps/) from the `main` branch.
+7. `scripts/platform-status.sh --wait`: waits until ArgoCD has deployed every application (about 10 minutes), restarts argocd-server so that it picks up the Authelia login, then checks every service from the workstation: names, certificate, logins, Homepage widgets. Each problem comes with the command that fixes it.
 
-Open the ArgoCD UI with `make argocd-ui` (prints the admin password, then serves it on https://localhost:8080).
+When it ends with `Everything works`, open https://home.melvinhqb.com. Nothing else to do: the [saved state](state/) brings back the ArgoCD token of Homepage, the Let's Encrypt certificate and the Authelia second factors. Without it (first install, or `state/` lost), the check lists the few steps left.
 
-To tear everything down: `make destroy` (always asks for confirmation). A full rebuild test is `make destroy && make rebuild`.
+`make status` runs the same checks at any time. Open the ArgoCD UI at https://argocd.home.melvinhqb.com, or with `make argocd-ui` if the LAN names do not work (prints the admin password, then serves it on https://localhost:8080).
+
+### Before tearing down
+
+The cluster holds a little state that Git does not: save it, then commit `state/`:
+
+```bash
+make state-export
+```
+
+`make destroy` checks it first and stops if `state/` is out of date (`make destroy FORCE=1` goes on anyway), then asks for confirmation. A full rebuild test is `make destroy && make rebuild`.
+
+The Proxmox host is not touched: the Authelia login of Proxmox (`make proxmox-sso`) and the Homepage token on the host survive a rebuild.
 
 Each step is also a target of its own; run `make help` to list them all.
 
@@ -143,7 +156,8 @@ The platform is built first, so the application lands on a complete delivery cha
 ```
 terraform/      Proxmox VMs, Cloudflare DNS
 ansible/        VM hardening, k3s installation
-scripts/        helper scripts (cloud-init template build, platform checks)
+scripts/        helper scripts (cloud-init template build, platform checks, state export and restore)
+state/          what a rebuild must keep from the cluster, encrypted (see state/README.md)
 platform/       everything ArgoCD deploys
 ├── root.yaml   root application (app of apps), applied by make bootstrap
 ├── apps/       one ArgoCD Application per component
