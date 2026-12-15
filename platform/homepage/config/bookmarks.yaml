@@ -1,0 +1,43 @@
+# Plain links. Reference: https://gethomepage.dev/configs/bookmarks/
+
+- Code:
+    - homelab-platform:
+        - icon: github.svg
+          href: https://github.com/melvinhqb/homelab-platform
+    - shortlink:
+        - icon: github.svg
+          href: https://github.com/melvinhqb/shortlink
+    - Pull requests:
+        - icon: mdi-source-pull
+          href: https://github.com/pulls
+    - Actions:
+        - icon: github.svg
+          href: https://github.com/melvinhqb/homelab-platform/actions
+    - Packages (GHCR):
+        - icon: mdi-package-variant-closed
+          href: https://github.com/melvinhqb?tab=packages
+
+- Cloud:
+    - Cloudflare:
+        - icon: cloudflare.svg
+          href: https://dash.cloudflare.com
+    - Docker Hub:
+        - icon: docker.svg
+          href: https://hub.docker.com
+
+- Docs:
+    - Homepage:
+        - icon: homepage.svg
+          href: https://gethomepage.dev
+    - ArgoCD:
+        - icon: argo-cd.svg
+          href: https://argo-cd.readthedocs.io
+    - k3s:
+        - icon: k3s.svg
+          href: https://docs.k3s.io
+    - Proxmox VE:
+        - icon: proxmox.svg
+          href: https://pve.proxmox.com/pve-docs/
+    - SOPS:
+        - icon: mdi-lock-outline
+          href: https://getsops.io/docs/

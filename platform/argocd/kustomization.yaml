@@ -12,3 +12,4 @@ patches:
   # KSOPS lets kustomize decrypt SOPS-encrypted secrets inside the repo server.
   - path: patches/repo-server-ksops.yaml
   - path: patches/argocd-cm.yaml
+  - path: patches/argocd-rbac-cm.yaml

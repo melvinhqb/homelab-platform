@@ -1,0 +1,9 @@
+# Read the cluster with the in-cluster service account (see ../rbac.yaml).
+# Reference: https://gethomepage.dev/configs/kubernetes/
+mode: cluster
+# Discover services from Ingress and Traefik IngressRoute annotations
+# (gethomepage.dev/enabled: "true").
+ingress: true
+traefik: true
+# No Gateway API in this cluster.
+gateway: false

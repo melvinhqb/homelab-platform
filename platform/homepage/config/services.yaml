@@ -1,0 +1,66 @@
+# Tiles of the page. Reference: https://gethomepage.dev/configs/services/
+#
+# {{HOMEPAGE_VAR_*}} values come from the SOPS-encrypted secret
+# (../secret.sops.yaml): API tokens, and the LAN addresses, which are kept
+# out of this public repository like the Ansible inventory.
+#
+# `namespace` + `app` show the state of the pods labelled
+# app.kubernetes.io/name=<app>. `siteMonitor` is checked from inside the cluster.
+
+- Infrastructure:
+    - Proxmox:
+        icon: proxmox.svg
+        description: Hypervisor, hosts the k3s VMs
+        href: "{{HOMEPAGE_VAR_PROXMOX_URL}}"
+        siteMonitor: "{{HOMEPAGE_VAR_PROXMOX_URL}}"
+        widget:
+          type: proxmox
+          url: "{{HOMEPAGE_VAR_PROXMOX_URL}}"
+          # API token of homepage@pve, read-only role PVEAuditor.
+          username: "{{HOMEPAGE_VAR_PROXMOX_TOKEN_ID}}"
+          password: "{{HOMEPAGE_VAR_PROXMOX_TOKEN_SECRET}}"
+          node: pve
+    - Router:
+        icon: mdi-router-wireless
+        description: Internet box, LAN gateway and DNS
+        href: "{{HOMEPAGE_VAR_ROUTER_URL}}"
+        siteMonitor: "{{HOMEPAGE_VAR_ROUTER_URL}}"
+
+- Platform:
+    - ArgoCD:
+        icon: argo-cd.svg
+        description: GitOps, open with `make argocd-ui`
+        href: https://localhost:8080
+        namespace: argocd
+        app: argocd-server
+        widget:
+          type: argocd
+          url: https://argocd-server.argocd.svc
+          # Token of the read-only `homepage` account (platform/argocd).
+          key: "{{HOMEPAGE_VAR_ARGOCD_TOKEN}}"
+          fields: ["apps", "synced", "outOfSync", "healthy"]
+    - Traefik:
+        icon: traefik.svg
+        description: Ingress controller bundled with k3s
+        namespace: kube-system
+        app: traefik
+    - Homepage:
+        icon: homepage.svg
+        description: This page
+        href: https://github.com/melvinhqb/homelab-platform/tree/main/platform/homepage
+        namespace: homepage
+        app: homepage
+
+- Apps:
+    - Shortlink:
+        icon: mdi-link-variant
+        description: URL shortener (Spring Boot)
+        href: https://github.com/melvinhqb/shortlink
+        namespace: shortlink
+        app: shortlink
+        siteMonitor: http://shortlink.shortlink.svc:8081/actuator/health
+    - PostgreSQL:
+        icon: postgres.svg
+        description: Shortlink database
+        namespace: shortlink
+        app: postgres
