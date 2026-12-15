@@ -18,6 +18,7 @@ This repository holds the **infrastructure and deployments**. The application it
 - **Observability**: VictoriaMetrics, vmalert, Alertmanager, Grafana
 - **Security**: SOPS, Kyverno, Trivy, cosign, CycloneDX SBOMs, IaC scanning in CI
 - **Exposure**: Cloudflare Tunnel, no open ports
+- **LAN access**: `*.home.melvinhqb.com` in Cloudflare DNS, Let's Encrypt certificate from cert-manager (DNS-01), see [LAN names](docs/runbooks/lan-dns.md)
 
 ## Resource budget
 
@@ -135,7 +136,6 @@ The platform is built first, so the application lands on a complete delivery cha
 | --- | --- |
 | Dependency-Track, fed by the CI SBOMs | Nightly SBOM rescan in CI |
 | Loki for logs | `kubectl logs` |
-| cert-manager for in-cluster TLS | TLS terminated by Cloudflare |
 | Always-on staging | Staging scaled to zero outside validation runs |
 
 ## Repository layout
@@ -149,7 +149,8 @@ platform/       everything ArgoCD deploys
 ├── apps/       one ArgoCD Application per component
 ├── argocd/     ArgoCD itself, with KSOPS for encrypted secrets
 ├── homepage/   LAN dashboard (Homepage), see docs/runbooks/homepage.md
-├── traefik-dashboard/ LAN route to the dashboard of the k3s Traefik
+├── tls/        cert-manager issuers and the Let's Encrypt certificate of the LAN names
+├── traefik/    configuration of the k3s Traefik: HTTPS redirect, dashboard route
 └── sops-check/ smoke test: one SOPS-encrypted Secret
 apps/           application deployments (staging, production)
 docs/

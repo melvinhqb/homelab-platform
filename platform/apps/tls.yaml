@@ -1,8 +1,10 @@
-# Route to the dashboard of the k3s-bundled Traefik.
+# TLS of the LAN names: Let's Encrypt issuers and the *.home.melvinhqb.com
+# certificate served by Traefik. Needs the cert-manager CRDs: until they
+# exist, the sync fails and is retried.
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: traefik-dashboard
+  name: tls
   namespace: argocd
   finalizers:
     # Deleting this Application also deletes what it deployed.
@@ -12,7 +14,7 @@ spec:
   source:
     repoURL: https://github.com/melvinhqb/homelab-platform.git
     targetRevision: main
-    path: platform/traefik-dashboard
+    path: platform/tls
   destination:
     server: https://kubernetes.default.svc
     namespace: kube-system
@@ -20,3 +22,11 @@ spec:
     automated:
       prune: true
       selfHeal: true
+    syncOptions:
+      - SkipDryRunOnMissingResource=true
+    retry:
+      limit: 10
+      backoff:
+        duration: 30s
+        factor: 2
+        maxDuration: 10m

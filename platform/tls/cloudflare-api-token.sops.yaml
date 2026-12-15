@@ -1,0 +1,27 @@
+# Cloudflare API token of cert-manager, for the DNS-01 challenges.
+# Permission: Zone > DNS > Edit on melvinhqb.com only. Separate from the
+# Terraform token of the workstation, so each can be revoked alone.
+# Edit with: sops platform/tls/cloudflare-api-token.sops.yaml
+apiVersion: v1
+kind: Secret
+metadata:
+    name: cloudflare-api-token
+    namespace: cert-manager
+type: Opaque
+stringData:
+    api-token: ENC[AES256_GCM,data:MYLr/aOglQKQJrt3nouxlvrNixOGRrWc5dRoZrTVtByGQMuc9kDd+Rx398zXnCCXP1aUfhQ=,iv:pazyGFS5/Mne8qbr5NC8wKTKXR2nl5z03Uby+TyrFTY=,tag:YX0ILCWDOXGO0fMDrJiCbw==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBKUEplQTdqR0RMeHVoWFFJ
+            dFdqZUhVK3BRdVZ2c0FScTVLdkdFUHd0TDNJCmFCMGNKWXY0Y1lZeFJmb0tmTktq
+            L3Z6aFEvcUlsejlrM2E1Z1YzWEFEQWMKLS0tIEdES0hNN05YRytrWEl4MTlwVFhH
+            WUdSZkV5RXcrL21mK0poZGlxaFNSRm8KBD7KY++F9ZFmpeDUthmcUeTpasmrjLLh
+            H8nB3Oc/Qapd1A56jp95YoxBcrPwVSkbtcCVEAdUm8C/kzaKb0FAxw==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1neps2jk3audtx6hk4crqnf3qa03kmrxpcet0du4cqsp77svf69es6n4v6m
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-15T13:11:13Z"
+    mac: ENC[AES256_GCM,data:15ERk/VlKSIJinMnQq4xJluKUh3seK2KOQKUeieyZ0bgh+7lV5lea3vhrTzArdFfFakzpZst+dyKd4J/Fohs6Xlgrt5+Lkd3D7ucAFUuUJf7nAVqwWlJW1EMyAG8jeoq2taPF+5dOolMGmbaLzrsnbnlkAgolXdvKHry6/M5Woc=,iv:djkMRmE2zzbyCZir+W1JJh0duN8henXmyuo+Bk/giUM=,tag:ZxFnAyHqet9gDdUYLoO2pw==,type:str]
+    version: 3.13.3
