@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: authelia-seed
+    namespace: authelia
+type: Opaque
+stringData:
+    totp.yml: ENC[AES256_GCM,data:dj4+jcmxreAIDs2y2jadQMqVnrQ0Ujom0L2N5tyZDXV6IvrhEvElhoNRXIiwr8N+Ywi9KDF1nIR24bT5FRbMLY50qOcn9md/2Lqj/kei+iAplgvOIL80fTp+5L1gkdtw/a4XktrQg9OAB/3V1jdCwsYZIJIyfbez59c70htBIIvOO9RCt7g9+1b0EBQZE4yjqZaCbiw3IK9EFDSP6U/NvMY+u7mZ9nmQV9G8zhR2u2udH4TXfB+FsQN0eUnBxTF4RZeNj7Kz6BPd36gvaA294VPaYmg4eS95p5qYIa3xu+XVIlXBTNwrf66/jsruKS/DnUM54ZOTYZZtU3vfZBTWjlK6GiEEAYBH5tSySHhDFUCJCuCMi/wpzcDAf6EQ+u3F4OYib0tHtDMxivfUeM1vD7l3QfEOtnYmW2a7q16PywPBPt2BIIOEADplFQkQIQ4ay6K2mHhnmmQEZ/RVQaihypuSHgp9jqvNGPHi6A8OhkB9mSk2Nj8Q+160aJj6AxPqex+DcdaY7ubVl4NOlHTdxNgG1yOFEcY9kXY+KeaBbUbS8aFv,iv:hkBaGx46T/uZOAsVBrZlcTOi7IsWCssIPwHxQOLexcY=,tag:Gu4lR/8JHHWfvpNH3e9AOQ==,type:str]
+    identifiers.yml: ENC[AES256_GCM,data:z8LBWQYunFza7z/y9j3euUCvWpTvdEdeasZCP2P/UW1g5SWgC9pR49PB/hSTDUtZJLuYnVBsKZxKu5kUlpQq1J1x+fA+Ihz8/uwkCdUe7omfRRA99AsWX0daFjcZNDdeRLDRY2Ln+7Ub+nPC9my17jWRV4qZ4+LUvc3IMg8WZqmr9ykyqG5bsrTVeTYWzSP7OCahHo3h8cTILwExTzigU40qPqsQ3AfBMTLG4w+GGbWG6ueFy5UCmcvBsBGdppY+HUGQk4vC6lDBrAlEfe45EVaao7TVGgajG+0OuZ22j6U80nKJ+1rYDrIqAVbO6cI4dw==,iv:yhOUeKApZd/IQbPjwjQBosZgie8NpFfbTWbq8+ZMdIA=,tag:2AJSf3cw5gxe9EEG6rDPLw==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBVb0RWOVlLVE9tWUFqRWU5
+            Zk03bkVBemJSbjJxdW9MbldVc1U5M05TRUFZClJCRk9IRXpwU09oTGZTRmd2OTdO
+            MnoySVhyOGRpYUNqT094bWdNZ2ZOUU0KLS0tIGFKT3ZwYXIzVktabG1IOXZwOE5K
+            NWxmWXQ4WVpSbXRvajlhNDJHMzFQa0kKCpptdEQlDU5Nk8NheSbS2w/35ObGunM2
+            gAp+3a10yb1MRMc4accr1Y4cRYv1DMeMSkzwS4mL1oVsjQQoAvIsIQ==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1neps2jk3audtx6hk4crqnf3qa03kmrxpcet0du4cqsp77svf69es6n4v6m
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-15T15:13:45Z"
+    mac: ENC[AES256_GCM,data:+DMw4d5qC/+9OKH/2ZqJ9sIGXVvgJLlLtRicmYk4vlrVEMtKdO5bqmSXygJh9FJqZCcAZojzTp3SIa+7Ximo5gTSsWWnIOv27aPA3qS9B/CWfDpzmm1n6Z7AFm9/0zSha86S2atqQ6H3YMt05e+5WeDuPl9bgi9HaGLZhQxqbjI=,iv:LyIWLpKQcZJSpmGIKBvwxATlenmBADCHqEbeD+ytCI0=,tag:HQgcOZWB5AfKWSTC4761gA==,type:str]
+    version: 3.13.3

@@ -72,6 +72,7 @@ Authelia checks the SMTP login at startup: with a wrong password, the pod does n
 2. Log in with the user name and password.
 3. Register a second factor: Authelia emails a one-time code to confirm it is you, then shows a QR code for an authenticator app (Aegis, Google Authenticator, Bitwarden…), or registers a passkey.
 4. You are sent back to Homepage. Tick **Remember me** to stay logged in for a week on this device.
+5. Save the second factor for the next rebuild: `make state-export`, then commit `state/`. A rebuild restores it, so you do not register it again (see [`state/`](../../state/)).
 
 For ArgoCD, click **Log in via Authelia**. The local `admin` account still works: it is the break-glass access if Authelia is down.
 
@@ -94,3 +95,5 @@ kubectl -n authelia logs deploy/authelia
   ```bash
   kubectl -n authelia exec deploy/authelia -- authelia storage user totp delete melvin
   ```
+
+  Once registered again, run `make state-export` and commit `state/`: otherwise the next rebuild restores the old one.

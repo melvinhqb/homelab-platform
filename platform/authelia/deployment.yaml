@@ -27,6 +27,74 @@ spec:
         fsGroup: 1000
         seccompProfile:
           type: RuntimeDefault
+      initContainers:
+        # After a rebuild the database is new: restore the second factors
+        # (TOTP, passkeys) and OIDC identifiers saved by `make state-export`
+        # (state/authelia-seed.sops.yaml, loaded by `make bootstrap`). Does
+        # nothing once the database exists, or without saved state.
+        - name: restore
+          image: ghcr.io/authelia/authelia
+          command:
+            - sh
+            - -c
+            - |
+              set -eu
+              cfg=/config/configuration.yml
+              if [ -f /data/db.sqlite3 ]; then echo "Existing database: nothing to restore."; exit 0; fi
+              if ! ls /seed/*.yml >/dev/null 2>&1; then echo "No saved state: starting with an empty database."; exit 0; fi
+              authelia storage migrate up --config "$cfg"
+              for kind in totp webauthn identifiers; do
+                if [ -f "/seed/$kind.yml" ]; then
+                  authelia storage user "$kind" import --config "$cfg" "/seed/$kind.yml"
+                fi
+              done
+          env:
+            # Enables the `secret` template filter of configuration.yml.
+            - name: X_AUTHELIA_CONFIG_FILTERS
+              value: template
+            - name: AUTHELIA_IDENTITY_VALIDATION_RESET_PASSWORD_JWT_SECRET_FILE
+              value: /secrets/jwt-secret
+            - name: AUTHELIA_SESSION_SECRET_FILE
+              value: /secrets/session-secret
+            - name: AUTHELIA_STORAGE_ENCRYPTION_KEY_FILE
+              value: /secrets/storage-encryption-key
+            - name: AUTHELIA_IDENTITY_PROVIDERS_OIDC_HMAC_SECRET_FILE
+              value: /secrets/oidc-hmac-secret
+            - name: AUTHELIA_NOTIFIER_SMTP_PASSWORD_FILE
+              value: /secrets/smtp-password
+          envFrom:
+            # SMTP username and sender address.
+            - secretRef:
+                name: authelia-env
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              memory: 128Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: config
+              mountPath: /config/configuration.yml
+              subPath: configuration.yml
+              readOnly: true
+            - name: users
+              mountPath: /config/users
+              readOnly: true
+            - name: secrets
+              mountPath: /secrets
+              readOnly: true
+            - name: seed
+              mountPath: /seed
+              readOnly: true
+            - name: data
+              mountPath: /data
+            - name: tmp
+              mountPath: /tmp
       containers:
         - name: authelia
           # Set with tag and digest by the kustomization.
@@ -112,3 +180,8 @@ spec:
         - name: tmp
           emptyDir:
             sizeLimit: 16Mi
+        # Created by `make bootstrap` from state/, not by ArgoCD: optional.
+        - name: seed
+          secret:
+            secretName: authelia-seed
+            optional: true
