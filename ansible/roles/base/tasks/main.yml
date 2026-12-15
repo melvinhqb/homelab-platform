@@ -4,6 +4,8 @@
     update_cache: true
     cache_valid_time: 3600
     upgrade: dist
+    # Wait for the first-boot apt-daily run instead of failing after 60 s.
+    lock_timeout: 600
 
 - name: Install base packages
   ansible.builtin.apt:
@@ -13,6 +15,7 @@
       - ca-certificates
       - curl
     state: present
+    lock_timeout: 600
 
 - name: Enable automatic security updates
   ansible.builtin.copy:
