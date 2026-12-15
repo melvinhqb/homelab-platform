@@ -1,6 +1,6 @@
 # Served by the Traefik bundled with k3s, on the nodes' LAN addresses, in
-# plain HTTP. Nothing reaches it from the Internet: the name only resolves on
-# the LAN (see the runbook docs/runbooks/homepage.md).
+# HTTPS with the Let's Encrypt certificate (platform/tls); http:// is
+# redirected. The name only leads somewhere from the LAN (docs/runbooks/lan-dns.md).
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:

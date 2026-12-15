@@ -1,0 +1,19 @@
+# One wildcard certificate for every LAN name. Only "*.home.melvinhqb.com"
+# appears in the public Certificate Transparency logs, not the service names.
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: home-wildcard
+  namespace: kube-system
+spec:
+  secretName: home-wildcard-tls
+  dnsNames:
+    - home.melvinhqb.com
+    - "*.home.melvinhqb.com"
+  issuerRef:
+    kind: ClusterIssuer
+    name: letsencrypt
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+    rotationPolicy: Always

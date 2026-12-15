@@ -44,14 +44,14 @@
     - Traefik:
         icon: traefik.svg
         description: Ingress controller bundled with k3s
-        href: http://traefik.home.melvinhqb.com
+        href: https://traefik.home.melvinhqb.com
         namespace: kube-system
         app: traefik
         showStats: true
         widget:
           type: traefik
-          # Reaches the API through the traefik Service (platform/traefik-dashboard).
-          url: http://traefik.kube-system.svc
+          # Reaches the API through the traefik Service (platform/traefik).
+          url: https://traefik.kube-system.svc
     - Homepage:
         icon: homepage.svg
         description: This page

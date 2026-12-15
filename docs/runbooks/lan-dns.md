@@ -4,9 +4,11 @@ The web interfaces of the lab are reached by name, from any device of the home n
 
 | Name | Serves | Defined in |
 | --- | --- | --- |
-| `home.melvinhqb.com` | Homepage (HTTP) | `platform/homepage/ingress.yaml` |
-| `argocd.home.melvinhqb.com` | ArgoCD UI (HTTPS) | `platform/argocd/ingressroute.yaml` |
-| `traefik.home.melvinhqb.com` | Traefik dashboard (HTTP, read-only) | `platform/traefik-dashboard/` |
+| `home.melvinhqb.com` | Homepage | `platform/homepage/ingress.yaml` |
+| `argocd.home.melvinhqb.com` | ArgoCD UI | `platform/argocd/ingressroute.yaml` |
+| `traefik.home.melvinhqb.com` | Traefik dashboard (read-only) | `platform/traefik/` |
+
+All of them are served in HTTPS with a trusted Let's Encrypt certificate; `http://` is redirected to `https://` (see [TLS](#tls)).
 
 ## How it works
 
@@ -35,3 +37,20 @@ dig +short argocd.home.melvinhqb.com @<router IP>  # the router, used by every d
 ```
 
 Both must list the node addresses. Some routers drop DNS answers that point to private addresses (DNS rebinding protection): the second command then returns nothing.
+
+## TLS
+
+[cert-manager](https://cert-manager.io) gets one Let's Encrypt certificate for `home.melvinhqb.com` and `*.home.melvinhqb.com` ([`platform/tls/`](../../platform/tls/)), and renews it 30 days before it expires. Traefik serves it by default on every HTTPS route, so a new service needs no TLS configuration.
+
+- Let's Encrypt checks domain ownership with a **DNS-01 challenge**: cert-manager publishes a temporary TXT record through the Cloudflare API. The lab never has to be reachable from the Internet.
+- cert-manager has its own Cloudflare token (Zone > DNS > Edit on `melvinhqb.com`), in [`platform/tls/cloudflare-api-token.sops.yaml`](../../platform/tls/cloudflare-api-token.sops.yaml). It is not the Terraform token of the workstation: each can be revoked alone.
+- To test a change without hitting the production rate limits, point the Certificate at the `letsencrypt-staging` issuer first.
+
+Check the certificate:
+
+```bash
+kubectl -n kube-system get certificate home-wildcard        # READY must be True
+kubectl -n kube-system describe certificate home-wildcard   # events, renewal time
+```
+
+If it stays not ready, follow the chain: `kubectl get certificaterequest,order,challenge -A`, then the logs of `deploy/cert-manager` in the `cert-manager` namespace.

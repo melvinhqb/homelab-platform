@@ -1,0 +1,8 @@
+# Configuration of the Traefik bundled with k3s. k3s installs Traefik itself;
+# only its chart values and the dashboard route are managed here.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: kube-system
+resources:
+  - helm-chart-config.yaml
+  - ingressroute.yaml
