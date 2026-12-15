@@ -1,31 +1,38 @@
 # Look and layout of the page. Reference: https://gethomepage.dev/configs/settings/
-title: Homelab
-favicon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/homepage.svg
-theme: dark
-color: slate
-headerStyle: boxed
+#
+# Layer 1 of the Mello look (see docs/runbooks/homepage.md): settings only. Colours, type
+# and the greeting live in custom.css and custom.js (layer 2).
+title: home
+# Served from ../mello/ (mounted on /app/public/mello).
+favicon: /mello/favicon.svg
+language: fr
+# One fixed theme: Mello "Papier". custom.css repaints the stone palette with
+# the Mello neutrals, so no theme or colour switcher is shown.
+theme: light
+color: stone
+headerStyle: clean
+cardStyle: hairline
+blockStyle: refined
 statusStyle: dot
 hideVersion: true
-language: fr
-# Groups not listed here keep the default style.
+disableIndexing: true
+# CPU and memory bars stay hidden: the page summarises, the tools detail.
+showStats: false
+quicklaunch:
+  searchDescriptions: true
+  hideVisitURL: true
+# Groups are ordered by use, not by technology (see docs/runbooks/homepage.md).
 layout:
-  Infrastructure:
-    icon: mdi-server-network
+  Mes projets:
     style: row
     columns: 3
-  Platform:
-    icon: mdi-kubernetes
+  Les coulisses:
     style: row
     columns: 3
-  Apps:
-    icon: mdi-application-brackets
+  Raccourcis:
     style: row
-    columns: 3
-  Session:
-    icon: mdi-account-circle
-  Code:
-    icon: mdi-github
-  Cloud:
-    icon: mdi-cloud-outline
-  Docs:
-    icon: mdi-book-open-variant
+    columns: 4
+  Plus de liens:
+    style: row
+    columns: 4
+    initiallyCollapsed: true

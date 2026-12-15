@@ -1,1 +1,376 @@
-/* Custom styles. Reference: https://gethomepage.dev/configs/custom-css-js/ */
+/*
+ * Mello look for Homepage, layer 2 (see docs/runbooks/homepage.md).
+ * Reference: https://gethomepage.dev/configs/custom-css-js/
+ *
+ * Values come from the Mello tokens, light theme "Papier". The Tailwind
+ * classes of Homepage are only matched where no stable hook exists: prefer
+ * the ids set in services.yaml and the *-name / service-* classes.
+ *
+ * This file is public even when Homepage auth is on: no secret, no URL.
+ */
+
+/* ---------- Fonts, served from ../mello/ (mounted on /app/public/mello) */
+@font-face {
+  font-family: "Source Serif 4";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("/mello/source-serif-4-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("/mello/ibm-plex-sans-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url("/mello/ibm-plex-sans-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("/mello/ibm-plex-sans-latin-600-normal.woff2") format("woff2");
+}
+
+/* ---------- Mello tokens (prefixed: Tailwind owns --font-* and --text-*) */
+:root {
+  --m-surface-0: #fcfaf6;
+  --m-surface-100: #f7f4ee;
+  --m-surface-200: #ede8df;
+  --m-line: #d8d1c4;
+  --m-ink: #1e1f24;
+  --m-ink-muted: #555761;
+  --m-ink-subtle: #7a7c85;
+  --m-accent: #1b4f72;
+  --m-accent-strong: #133a55;
+  --m-accent-soft: #dde7ef;
+  --m-alert: #a33b2e;
+  --m-warn: #9a6a1f;
+
+  --m-space-1: 4px;
+  --m-space-2: 8px;
+  --m-space-3: 16px;
+  --m-space-4: 24px;
+  --m-space-5: 40px;
+  --m-space-6: 64px;
+  --m-radius-sm: 3px;
+  --m-radius-md: 6px;
+  --m-measure-page: 1040px;
+
+  --m-serif: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
+  --m-sans: "IBM Plex Sans", "Segoe UI", Calibri, system-ui, sans-serif;
+  --m-mono: "IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
+}
+
+/* The stone palette, repainted with the Mello neutrals: every theme-* class
+   of Homepage (texts, hovers, scrollbars) follows. 50 is the page. */
+html.theme-stone {
+  --color-50: 247 244 238;
+  --color-100: 252 250 246;
+  --color-200: 237 232 223;
+  --color-300: 216 209 196;
+  --color-400: 168 163 154;
+  --color-500: 122 124 133;
+  --color-600: 85 87 97;
+  --color-700: 58 59 66;
+  --color-800: 30 31 36;
+  --color-900: 23 25 31;
+  --color-logo-start: 85 87 97;
+  --color-logo-stop: 30 31 36;
+}
+
+html,
+body {
+  font-family: var(--m-sans);
+  letter-spacing: 0;
+  color: var(--m-ink);
+}
+
+::selection {
+  background: var(--m-accent-soft);
+  color: var(--m-ink);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--m-accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Page: one column of at most 1040px, with air */
+#information-widgets,
+#layout-groups,
+#services,
+#bookmarks {
+  width: 100%;
+  max-width: var(--m-measure-page);
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+#information-widgets {
+  margin-top: var(--m-space-6) !important;
+  padding: 0 12px;
+}
+
+#layout-groups,
+#services,
+#bookmarks {
+  margin-top: var(--m-space-5) !important;
+  padding: 0 var(--m-space-2);
+}
+
+/* ---------- Header: greeting, date, status sentence */
+#widgets-wrap {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--m-space-2);
+}
+
+.information-widget-greeting {
+  align-self: flex-start !important;
+}
+
+#information-widgets-right {
+  margin: 0;
+  justify-content: flex-start;
+}
+
+.information-widget-greeting span {
+  font: 600 48px/52px var(--m-serif);
+  letter-spacing: -0.01em;
+  color: var(--m-ink);
+  margin: 0;
+}
+
+.information-widget-datetime span,
+#information-widgets-right span {
+  font: 400 16px/26px var(--m-sans);
+  color: var(--m-ink-muted);
+}
+
+#information-widgets-right .information-widget-datetime > div {
+  justify-content: flex-start;
+}
+
+/* Added by custom.js under the greeting. */
+#mello-status {
+  flex-basis: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--m-space-2);
+  margin-top: var(--m-space-3);
+  font: 400 16px/26px var(--m-sans);
+  color: var(--m-ink);
+}
+
+#mello-status::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--m-accent);
+}
+
+#mello-status[data-state="attention"]::before {
+  background: var(--m-alert);
+}
+
+#mello-status[data-state="waiting"]::before {
+  background: var(--m-line);
+}
+
+@media (max-width: 640px) {
+  #information-widgets {
+    margin-top: var(--m-space-5) !important;
+  }
+
+  .information-widget-greeting span {
+    font-size: 32px;
+    line-height: 38px;
+  }
+}
+
+/* ---------- Group titles: Mello labels, spaced capitals in the accent */
+.service-group-name,
+.bookmark-group-name {
+  font: 600 12px/16px var(--m-sans) !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--m-accent) !important;
+  padding-bottom: var(--m-space-2);
+}
+
+.services-group,
+.bookmark-group {
+  margin-bottom: var(--m-space-4);
+}
+
+.service-group-icon,
+.bookmark-group-icon {
+  display: none;
+}
+
+/* The chevron stays visible: a folded group ("Plus de liens") must look
+   foldable without hovering. */
+.services-group > button > svg,
+.bookmark-group > button > svg {
+  opacity: 1 !important;
+  color: var(--m-ink-muted) !important;
+  font-size: 16px;
+  margin-left: var(--m-space-2) !important;
+  margin-bottom: var(--m-space-2);
+}
+
+/* ---------- Service cards: hairline, sharp-ish, no shadow, no blur */
+.service-card {
+  background: var(--m-surface-0) !important;
+  border: 1px solid var(--m-line);
+  border-radius: var(--m-radius-md) !important;
+  box-shadow: none !important;
+  --tw-inset-ring-color: transparent !important;
+  padding: var(--m-space-2) !important;
+  color: var(--m-ink) !important;
+  transition: border-color 150ms ease;
+}
+
+.service-card:hover {
+  border-color: var(--m-ink-muted);
+}
+
+.service-name {
+  font: 600 17px/24px var(--m-sans);
+  color: var(--m-ink);
+}
+
+.service-description {
+  font: 400 14px/20px var(--m-sans) !important;
+  color: var(--m-ink-muted) !important;
+  margin-top: 2px;
+}
+
+/* Brand logos in ink, not in their colours: one colour per page. */
+.service-icon img,
+.service-icon svg {
+  filter: grayscale(1) contrast(1.1);
+  opacity: 0.75;
+}
+
+/* ---------- Figures: no fill, the value speaks, the label whispers */
+.service-block {
+  background: transparent !important;
+  border-top: 1px solid var(--m-line);
+  border-radius: 0 !important;
+  margin: var(--m-space-2) var(--m-space-1) 0 !important;
+  padding: var(--m-space-2) 0 0 !important;
+  align-items: flex-start !important;
+  text-align: left !important;
+}
+
+.service-block-value {
+  font: 500 17px/24px var(--m-sans) !important;
+  font-variant-numeric: tabular-nums;
+  color: var(--m-ink);
+}
+
+.service-block-label {
+  font: 600 11px/16px var(--m-sans) !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--m-ink-muted);
+  opacity: 1 !important;
+}
+
+/* ---------- Status dots: the accent when awake, a muted red when asleep */
+.service-tag .rounded-full {
+  width: 8px;
+  height: 8px;
+}
+
+.service-tag .bg-emerald-500 {
+  background-color: var(--m-accent);
+}
+
+.service-tag .bg-rose-500 {
+  background-color: var(--m-alert);
+}
+
+.service-tag .bg-orange-400 {
+  background-color: var(--m-warn);
+}
+
+/* Widget errors: a quiet line instead of a red box. The details stay one
+   click away. */
+.service-card details summary {
+  background: var(--m-surface-200) !important;
+  color: var(--m-alert) !important;
+  border-radius: var(--m-radius-sm) !important;
+  padding: var(--m-space-2) !important;
+}
+
+.service-card details summary > div {
+  font: 500 13px/20px var(--m-sans) !important;
+}
+
+.service-card details summary svg {
+  display: none;
+}
+
+.service-card details > div {
+  background: var(--m-surface-100) !important;
+  color: var(--m-ink-muted) !important;
+}
+
+.service-card details .text-black {
+  color: var(--m-ink) !important;
+}
+
+/* ---------- Bookmarks: text links, no icon */
+.bookmark-icon {
+  display: none !important;
+}
+
+.bookmark a,
+.bookmark > div {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-bottom: 1px solid var(--m-line);
+  border-radius: 0 !important;
+}
+
+.bookmark a:hover {
+  border-bottom-color: var(--m-accent);
+}
+
+.bookmark-name {
+  font: 500 14px/20px var(--m-sans) !important;
+  color: var(--m-ink);
+  padding-left: 0 !important;
+}
+
+.bookmark a:hover .bookmark-name {
+  color: var(--m-accent);
+}
+
+.bookmark-description {
+  font: 400 14px/20px var(--m-sans) !important;
+  color: var(--m-ink-muted) !important;
+}
+
+/* ---------- Quick launch: a sheet of paper, not a floating box */
+dialog,
+[role="dialog"] .bg-theme-50 {
+  font-family: var(--m-sans);
+}
+
+#footer #style,
+#footer #version {
+  display: none;
+}

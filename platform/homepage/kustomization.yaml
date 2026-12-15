@@ -25,6 +25,16 @@ configMapGenerator:
       - config/docker.yaml
       - config/custom.css
       - config/custom.js
+  # Mello fonts and favicon, served by Homepage under /mello/ (binary files
+  # land in binaryData). See mello/README.md.
+  - name: homepage-mello
+    files:
+      - mello/favicon.svg
+      - mello/apple-touch-icon.png
+      - mello/source-serif-4-latin-600-normal.woff2
+      - mello/ibm-plex-sans-latin-400-normal.woff2
+      - mello/ibm-plex-sans-latin-500-normal.woff2
+      - mello/ibm-plex-sans-latin-600-normal.woff2
 generators:
   - secret-generator.yaml
 images:
