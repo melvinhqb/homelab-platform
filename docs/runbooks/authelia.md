@@ -6,7 +6,7 @@
 | --- | --- |
 | Homepage, Traefik dashboard | Traefik asks Authelia about every request (forward-auth middleware) |
 | ArgoCD | ArgoCD logs in with Authelia (OpenID Connect): **Log in via Authelia** button |
-| Proxmox | Its own login (not behind Traefik) |
+| Proxmox | Proxmox logs in with Authelia (OpenID Connect): realm **authelia** on its login page, at https://pve.home.melvinhqb.com:8006 |
 
 Only members of the `admins` group get in, with two factors. Everything else under `home.melvinhqb.com` is denied.
 
@@ -17,6 +17,23 @@ Only members of the `admins` group get in, with two factors. Everything else und
   - *From ArgoCD* (Log out): ArgoCD ends its session, then sends the browser to Authelia's logout (`logoutURL`): everything is logged out.
   - *From Homepage* (Session > Log out) or the Authelia portal: the Authelia session ends, so Homepage, Traefik and the other services ask for a login again. ArgoCD holds its own token, which stays valid until it expires (1 hour at most): Authelia has no back-channel logout to tell ArgoCD.
 
+## Proxmox
+
+Proxmox is not in Kubernetes: its side of the single sign-on is set on the host by [`scripts/proxmox-sso.sh`](../../scripts/proxmox-sso.sh), run from the workstation with:
+
+```bash
+make proxmox-sso
+```
+
+It sends the client secret ([`platform/authelia/proxmox-client.sops.yaml`](../../platform/authelia/proxmox-client.sops.yaml)) over SSH and creates or updates:
+
+- the realm `authelia`, default on the login page. Users are created on first login as `<user>@authelia`;
+- the group `admins-authelia`, Administrator on `/`. Proxmox fills it from the Authelia `groups` claim at each login.
+
+Open Proxmox at **https://pve.home.melvinhqb.com:8006**: Proxmox sends the address it was opened with to Authelia, which only accepts this one. From the IP address, use the local accounts (`root@pam`). They stay as break-glass access if Authelia is down.
+
+The Terraform token cannot do this: managing realms and permissions needs `Permissions.Modify`, which would let it grant itself any right.
+
 ## Files
 
 | File | Contents |
@@ -26,6 +43,7 @@ Only members of the `admins` group get in, with two factors. Everything else und
 | `secrets.sops.yaml` | Random keys (session, storage, OIDC), SMTP password |
 | `env.sops.yaml` | SMTP login and sender address |
 | `argocd-oidc.sops.yaml` | ArgoCD's client secret, in the `argocd` namespace |
+| `proxmox-client.sops.yaml` | Proxmox's client secret, sent to the host by `make proxmox-sso` (not deployed) |
 
 The three Authelia Secrets carry `kustomize.config.k8s.io/needs-hash`: their name changes with their content, so ArgoCD restarts Authelia after any change. Authelia's own data (second-factor registrations) lives in SQLite on the `authelia-data` volume.
 

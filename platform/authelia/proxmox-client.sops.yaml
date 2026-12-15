@@ -1,0 +1,25 @@
+# Client secret of Proxmox at Authelia (OIDC). Not deployed to Kubernetes:
+# `make proxmox-sso` sends it to the Proxmox host, which stores it in its
+# authelia realm. Its digest is in secrets.sops.yaml.
+apiVersion: v1
+kind: Secret
+metadata:
+    name: proxmox-oidc-client
+type: Opaque
+stringData:
+    clientSecret: ENC[AES256_GCM,data:vm/PPpFTKW6vFGy52bDUmmV6y6EH19AbjOEbvAO8qkGUmFnKT5FSYm3qip5KyLlGFWsiJbobzL0kcLZ7bkN/VQ==,iv:CqQj5oNpu57IPmNMHLj6sk3nruatjE3OU3B1TPtJ9as=,tag:f9YZJyTMfwYuEzN/msr8pQ==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBMVmV3Ky8zVEY2bitxUXVX
+            a0hoNm1IQlVTTnhoSUgrdEF5a0pJbCtCU0dBCjA3d1hTZmc1NEs4WlRsNnVjQUYv
+            L1hZK2VJUFBMK294NW9teFI3TElVaXMKLS0tIG0zaGdCb2cxUFZzUTJZVUZTSjFP
+            MjdUVjQ5c0FsUlNXbENmNm9YSHpmdGcKl0OIf085/DweU4B/tjcvkt8UTmwZAD4M
+            dvWxyZYUvPT1HG+HQJydPYcdlWcKvTzk0UW693vj8pXjX4iLsGEI8Q==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1neps2jk3audtx6hk4crqnf3qa03kmrxpcet0du4cqsp77svf69es6n4v6m
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-15T14:32:56Z"
+    mac: ENC[AES256_GCM,data:h6OtYtI/rGEsEL8q6DpYx3KMoH23D9Nv8n21tQ3oZ35KjElG6GnKTeVtx4qBdFy8ceuccAUPgKCD6wHE8uqsxfSrwcQNQTgAxgyG5i7LnKI2RrE8Yq5RCecXRKFWDLlFC/9rJNePJmNiATqXz0jvKtbr+4pdMvVfkKQVqp2IV8w=,iv:AgXXE4Vg/AqLK0iC8WWzpsWJs/B0lGO2xShkuCg3h/4=,tag:0lpGHiIIBP4jFzfUIpwolw==,type:str]
+    version: 3.13.3

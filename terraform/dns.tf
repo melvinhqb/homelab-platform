@@ -38,3 +38,17 @@ resource "cloudflare_dns_record" "lan_root" {
   proxied = false
   comment = "LAN ingress on ${each.key}, managed by Terraform (homelab-platform)"
 }
+
+# The Proxmox host itself: more specific than the wildcard, so
+# pve.home.melvinhqb.com leads to Proxmox (port 8006), not to the k3s nodes.
+# Single sign-on with Authelia needs this name: Proxmox sends the address it
+# was opened with as OIDC redirect URI.
+resource "cloudflare_dns_record" "proxmox" {
+  zone_id = data.cloudflare_zone.lab.id
+  name    = "pve.${var.lan_subdomain}.${var.dns_zone}"
+  type    = "A"
+  content = var.proxmox_host_ip
+  ttl     = 300
+  proxied = false
+  comment = "Proxmox host, managed by Terraform (homelab-platform)"
+}

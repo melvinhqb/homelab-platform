@@ -55,11 +55,7 @@ The printed token goes into `HOMEPAGE_VAR_ARGOCD_TOKEN`. `make rebuild` creates 
 sops platform/homepage/secret.sops.yaml
 ```
 
-Replace the `replace-me` values, save, then commit and open a PR. Homepage reads environment variables only at startup: once ArgoCD has synced the new secret, restart the pod:
-
-```bash
-kubectl -n homepage rollout restart deploy/homepage
-```
+Replace the values, save, then commit and open a PR. The Secret carries `kustomize.config.k8s.io/needs-hash`: its name changes with its content, so ArgoCD restarts Homepage with the new values.
 
 ## Add a service
 
