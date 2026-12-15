@@ -47,7 +47,9 @@ curl -sk -X POST -H "Authorization: Bearer $SESSION" \
 kill %1
 ```
 
-The printed token goes into `HOMEPAGE_VAR_ARGOCD_TOKEN`. `make rebuild` creates a new ArgoCD instance, so run this again after a rebuild.
+The printed token goes into `HOMEPAGE_VAR_ARGOCD_TOKEN`. `make homepage-argocd-token` does all of this and writes the token into the secret without showing it.
+
+The token stays valid across rebuilds as long as [`state/`](../../state/) holds the ArgoCD signing key: run `make state-export` after creating it. Without it, a rebuilt ArgoCD rejects the token (the widget shows an error, and `make status` says so): run `make homepage-argocd-token` again.
 
 ### Store them
 
