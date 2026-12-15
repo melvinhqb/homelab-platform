@@ -12,7 +12,10 @@ data:
   url: https://argocd.home.melvinhqb.com
   # Log in with Authelia (platform/authelia). The client secret is read from
   # the argocd-oidc-authelia Secret. The local admin account stays as a
-  # break-glass access.
+  # break-glass access. Logging out of ArgoCD also ends the Authelia session
+  # (logoutURL), so every LAN service is logged out at once.
+  # After changing oidc.config, restart argocd-server: it builds its OIDC
+  # client once, at startup.
   oidc.config: |
     name: Authelia
     issuer: https://auth.home.melvinhqb.com
@@ -21,3 +24,4 @@ data:
     requestedScopes: ["openid", "profile", "email", "groups"]
     enableUserInfoGroups: true
     userInfoPath: /api/oidc/userinfo
+    logoutURL: https://auth.home.melvinhqb.com/logout?rd=https%3A%2F%2Fhome.melvinhqb.com%2F

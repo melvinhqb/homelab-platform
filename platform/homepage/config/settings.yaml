@@ -21,6 +21,8 @@ layout:
     icon: mdi-application-brackets
     style: row
     columns: 3
+  Session:
+    icon: mdi-account-circle
   Code:
     icon: mdi-github
   Cloud:

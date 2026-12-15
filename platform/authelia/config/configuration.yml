@@ -86,6 +86,10 @@ identity_providers:
         client_secret: {{ secret "/secrets/argocd-client-secret-digest" | msquote }}
         public: false
         authorization_policy: two_factor
+        # Consent asked once (with "remember"), then valid for a year: with an
+        # Authelia session, opening ArgoCD logs in with no click.
+        consent_mode: pre-configured
+        pre_configured_consent_duration: 1y
         require_pkce: false
         pkce_challenge_method: ""
         redirect_uris:

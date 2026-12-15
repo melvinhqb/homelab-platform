@@ -10,6 +10,13 @@
 
 Only members of the `admins` group get in, with two factors. Everything else under `home.melvinhqb.com` is denied.
 
+## One login, one logout
+
+- **Log in once.** The Authelia session cookie is set on `home.melvinhqb.com` and all its subdomains: after one login, every service behind Authelia opens directly. The ArgoCD tile of Homepage starts the Authelia login itself (`/auth/login`), and the consent to share the identity with ArgoCD is asked once, then remembered for a year: ArgoCD opens already logged in.
+- **Log out once.**
+  - *From ArgoCD* (Log out): ArgoCD ends its session, then sends the browser to Authelia's logout (`logoutURL`): everything is logged out.
+  - *From Homepage* (Session > Log out) or the Authelia portal: the Authelia session ends, so Homepage, Traefik and the other services ask for a login again. ArgoCD holds its own token, which stays valid until it expires (1 hour at most): Authelia has no back-channel logout to tell ArgoCD.
+
 ## Files
 
 | File | Contents |
@@ -55,6 +62,12 @@ For ArgoCD, click **Log in via Authelia**. The local `admin` account still works
 ```bash
 kubectl -n authelia logs deploy/authelia
 ```
+
+- **ArgoCD logs in, then shows its login page again**, with `x509: certificate signed by unknown authority` in the `argocd-server` logs: argocd-server builds its OIDC client once, at startup, from the settings of that moment. After any change to `oidc.config`, restart it (deleting the pod leaves no drift for ArgoCD to undo):
+
+  ```bash
+  kubectl -n argocd delete pod -l app.kubernetes.io/name=argocd-server
+  ```
 
 - **Homepage answers 404 or 500**: Traefik cannot reach the middleware or Authelia. Check that the `authelia` pod is ready.
 - **Banned after failed attempts**: 5 failures in 2 minutes ban the account for 10 minutes.
