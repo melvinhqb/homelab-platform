@@ -17,7 +17,9 @@ statusStyle: dot
 hideVersion: true
 disableIndexing: true
 language: fr
-# Groups not listed here keep the default style.
+# Service groups, in this order. The bookmark groups are left out on purpose:
+# Homepage then renders them apart (#bookmarks), and custom.css moves them
+# to the left column, under the clock.
 layout:
   Infrastructure:
     icon: mdi-server-network
@@ -31,11 +33,3 @@ layout:
     icon: mdi-application-brackets
     style: row
     columns: 3
-  Session:
-    icon: mdi-account-circle
-  Code:
-    icon: mdi-github
-  Cloud:
-    icon: mdi-cloud-outline
-  Docs:
-    icon: mdi-book-open-variant

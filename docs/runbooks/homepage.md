@@ -6,9 +6,9 @@
 | --- | --- |
 | `config/services.yaml` | Service tiles, with their widgets and pod states |
 | `config/bookmarks.yaml` | Plain links |
-| `config/widgets.yaml` | Top bar: cluster resources, date, search |
+| `config/widgets.yaml` | Greeting, cluster, clock, date, weather, search |
 | `config/settings.yaml` | Title, theme, layout of the groups |
-| `config/custom.css` | The Mello look: colours, type, layout |
+| `config/custom.css`, `config/custom.js` | The Mello layout and look, greeting and status sentence |
 | `mello/` | Fonts and favicon, served under `/mello/` |
 | `secret.sops.yaml` | `HOMEPAGE_VAR_*` values: API tokens and LAN addresses |
 
@@ -16,15 +16,24 @@ Every change to `config/` produces a new ConfigMap name, so ArgoCD rolls the pod
 
 ## The Mello look
 
-The page wears Mello, the personal design system: cream paper, ink, one blue accent, serif titles, hairlines instead of shadows. Only the look comes from Mello: the content of the page (services, figures, links, groups) stays in the YAML files and does not depend on it.
+The page wears Mello, the personal design system: cream paper, ink, one blue accent, serif titles, hairlines instead of shadows. It is laid out like a notebook next to a journal:
 
-- **`settings.yaml`** sets the base: fixed light theme, `stone` palette, clean header, hairline cards, refined figures, status dots, Mello favicon.
-- **`custom.css`** does the rest: it repaints the `stone` palette with the Mello neutrals, so every Homepage text and hover follows, then sets the type, a 1040px column, the header (date as title, search on its right, cluster meters below), label-style group titles, grey logos, figures in an even grid, quiet widget errors and bookmarks as text links.
-- **The fonts** (Source Serif 4 and IBM Plex Sans, Latin subset, SIL Open Font License) come from [Fontsource](https://fontsource.org) and are served by Homepage itself from `mello/`: the page makes no request to a font CDN.
+- **Left, "le carnet"**: "Bonjour, Melvin." ("Bonsoir" from 18:00), a sentence that says whether every service is up ("Tout est réveillé." or "Proxmox dort."), the clock, the date, the weather, the search, the cluster meters, then the bookmarks as a table of contents.
+- **Right, the services**, in numbered sections ("01 Infrastructure"), cards two by two, figures in an even grid.
+- **On a phone**, one column: the carnet, the services, the bookmarks last.
 
-`custom.css` targets the stable hooks (`service-*`, `bookmark-*`, `information-widget-*`) rather than the Tailwind classes, which change between versions. It holds no secret and no URL: Homepage serves it without login when its own auth is on.
+| File | Role |
+| --- | --- |
+| `settings.yaml` | Base: fixed light theme, `stone` palette, hairline cards, status dots, favicon. The bookmark groups stay out of `layout` so that they render apart and can move to the left column. |
+| `widgets.yaml` | Greeting, cluster meters, clock and date (two `datetime` widgets), weather (Open-Meteo), search |
+| `custom.css` | The layout and the Mello look. It repaints the `stone` palette with the Mello neutrals, so every Homepage text and hover follows. |
+| `custom.js` | The greeting by the hour and the status sentence, read from the status dots |
 
-After a Homepage upgrade, preview the page (see below) and check the header, the cards and the bookmarks: the CSS relies on the page structure.
+**Weather**: no position is stored in this public repository. The browser asks for its location once per device (HTTPS only); the widget then shows the temperature and the sky. To use a fixed place instead, put `HOMEPAGE_VAR_WEATHER_LATITUDE` and `HOMEPAGE_VAR_WEATHER_LONGITUDE` in the secret and add `latitude` / `longitude` to the `openmeteo` widget.
+
+**Fonts**: Source Serif 4 and IBM Plex Sans (Latin subset, SIL Open Font License) come from [Fontsource](https://fontsource.org) and are served by Homepage itself from `mello/`: the page makes no request to a font CDN. IBM Plex Mono ships with Homepage.
+
+`custom.css` targets the stable hooks (`service-*`, `bookmark-*`, `information-widget-*`, ids) rather than the Tailwind classes, which change between versions. It holds no secret and no URL: Homepage serves it without login when its own auth is on. After a Homepage upgrade, preview the page (see below) and check both columns and the phone layout.
 
 ## Reach the page from the LAN
 
