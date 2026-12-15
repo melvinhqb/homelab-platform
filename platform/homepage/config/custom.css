@@ -113,7 +113,7 @@ input:focus-visible {
 /* Labels: spaced capitals, the Mello "rubrique". */
 .information-widget-kubernetes::before,
 .bookmark-group-name {
-  font: 600 12px/16px var(--m-sans) !important;
+  font: 600 0.75rem/1.333 var(--m-sans) !important;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--m-accent) !important;
@@ -157,7 +157,7 @@ input:focus-visible {
   background: var(--m-surface-0);
   border: 1px solid var(--m-line);
   border-radius: var(--m-radius-sm);
-  font: 500 14px/20px var(--m-sans);
+  font: 500 0.875rem/1.429 var(--m-sans);
   color: var(--m-ink);
   text-decoration: none;
   transition: border-color 150ms ease, color 150ms ease;
@@ -172,7 +172,7 @@ html.mello-logout-moved .bookmark-group:has(#logout) {
   display: none;
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 63.99em) {
   #mello-topbar {
     position: static;
     padding: var(--m-space-3) var(--m-space-3) 0;
@@ -196,10 +196,10 @@ html.mello-logout-moved .bookmark-group:has(#logout) {
   margin-top: var(--m-space-5) !important;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 64em) {
   #inner_wrapper > .container {
     display: grid;
-    grid-template-columns: 360px minmax(0, 1fr);
+    grid-template-columns: min(22.5rem, 36%) minmax(0, 1fr);
     grid-template-rows: auto 1fr auto;
     padding: 96px var(--m-space-5) 0;
   }
@@ -265,13 +265,43 @@ html.mello-logout-moved .bookmark-group:has(#logout) {
 .information-widget-openmeteo-location-button { order: 5; }
 .information-widget-search { order: 6; }
 .information-widget-kubernetes { order: 7; }
+.information-widget-error { order: 8; }
+
+/* A top widget that fails (cluster or weather): one quiet line at the
+   bottom of the carnet, never above the greeting. */
+.information-widget-error {
+  margin-top: var(--m-space-4) !important;
+  padding-top: var(--m-space-3);
+  border-top: 1px solid var(--m-line);
+}
+
+.information-widget-error .widget-inner {
+  flex-direction: row-reverse;
+  justify-content: flex-end !important;
+  gap: var(--m-space-2);
+}
+
+.information-widget-error .widget-inner-text {
+  margin-left: 0 !important;
+}
+
+.information-widget-error .widget-inner-text > * {
+  font: 400 0.875rem/1.429 var(--m-sans) !important;
+  color: var(--m-alert) !important;
+}
+
+.information-widget-error .widget-inner-icon svg {
+  width: 1.125rem !important;
+  height: 1.125rem !important;
+  color: var(--m-alert);
+}
 
 /* Greeting */
 .information-widget-greeting span {
   display: block;
-  font: 600 38px/44px var(--m-serif) !important;
+  font: 600 2.375rem/1.158 var(--m-serif) !important;
   letter-spacing: -0.01em;
-  white-space: nowrap;
+  text-wrap: balance;
   color: var(--m-ink) !important;
   margin: 0 !important;
 }
@@ -279,16 +309,17 @@ html.mello-logout-moved .bookmark-group:has(#logout) {
 /* Status sentence, added by custom.js */
 #mello-status {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--m-space-2);
   margin: var(--m-space-2) 0 0;
-  font: 400 15px/24px var(--m-sans);
+  font: 400 0.9375rem/1.6 var(--m-sans);
   color: var(--m-ink-muted);
 }
 
 #mello-status::before {
   content: "";
   flex: none;
+  margin-top: 0.5em;
   width: 8px;
   height: 8px;
   border-radius: 50%;
@@ -319,7 +350,7 @@ html.mello-logout-moved .bookmark-group:has(#logout) {
 }
 
 #information-widgets-right > .information-widget-datetime:nth-child(1) span {
-  font: 600 72px/72px var(--m-serif) !important;
+  font: 600 4.5rem/1 var(--m-serif) !important;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums lining-nums;
   color: var(--m-ink) !important;
@@ -328,7 +359,7 @@ html.mello-logout-moved .bookmark-group:has(#logout) {
 /* Date */
 #information-widgets-right > .information-widget-datetime:nth-child(2) span {
   display: block;
-  font: 400 17px/24px var(--m-sans) !important;
+  font: 400 1.0625rem/1.412 var(--m-sans) !important;
   color: var(--m-ink-muted) !important;
   margin-top: var(--m-space-2);
 }
@@ -363,13 +394,13 @@ html.mello-logout-moved .bookmark-group:has(#logout) {
 
 .information-widget-openmeteo .widget-inner-text > *,
 .information-widget-openmeteo-location-button .widget-inner-text > * {
-  font: 400 15px/22px var(--m-sans) !important;
+  font: 400 0.9375rem/1.467 var(--m-sans) !important;
   color: var(--m-ink-muted) !important;
 }
 
 .information-widget-openmeteo .widget-inner-text > :first-child,
 .information-widget-openmeteo-location-button .widget-inner-text > :first-child {
-  font: 500 17px/24px var(--m-sans) !important;
+  font: 500 1.0625rem/1.412 var(--m-sans) !important;
   color: var(--m-ink) !important;
 }
 
@@ -387,7 +418,7 @@ html.mello-logout-moved .bookmark-group:has(#logout) {
   background: var(--m-surface-0) !important;
   border: 1px solid var(--m-line) !important;
   border-radius: var(--m-radius-sm) !important;
-  font: 400 14px/20px var(--m-sans) !important;
+  font: 400 0.875rem/1.429 var(--m-sans) !important;
   color: var(--m-ink) !important;
   box-shadow: none !important;
 }
@@ -448,7 +479,7 @@ html.mello-logout-moved .bookmark-group:has(#logout) {
 }
 
 .information-widget-kubernetes .text-xs {
-  font: 400 13px/20px var(--m-sans) !important;
+  font: 400 0.8125rem/1.538 var(--m-sans) !important;
   color: var(--m-ink);
   font-variant-numeric: tabular-nums;
 }
@@ -460,7 +491,7 @@ html.mello-logout-moved .bookmark-group:has(#logout) {
 /* Machine name, moved above its meters */
 .information-widget-kubernetes .pt-1.text-center {
   order: -1;
-  font: 500 14px/20px var(--m-sans) !important;
+  font: 500 0.875rem/1.429 var(--m-sans) !important;
   text-align: left !important;
   color: var(--m-ink) !important;
   padding: 0 0 var(--m-space-1) !important;
@@ -480,7 +511,7 @@ html.mello-logout-moved .bookmark-group:has(#logout) {
 }
 
 /* Below the two-column layout: the three machines side by side. */
-@media (max-width: 1023px) {
+@media (max-width: 63.99em) {
   .information-widget-kubernetes > div {
     flex-direction: row !important;
     gap: var(--m-space-3);
@@ -498,23 +529,32 @@ html.mello-logout-moved .bookmark-group:has(#logout) {
   }
 }
 
-@media (max-width: 640px) {
+/* Very narrow (a phone with a large font): the machines stack again. */
+@media (max-width: 30em) {
+  .information-widget-kubernetes > div {
+    flex-direction: column !important;
+  }
+}
+
+@media (max-width: 40em) {
+  .service-group-name {
+    font-size: 1.375rem !important;
+  }
+
   #inner_wrapper > .container {
     padding-top: var(--m-space-4);
   }
 
-  .information-widget-greeting span {
-    white-space: normal;
-  }
+
 
   .information-widget-greeting span {
-    font-size: 32px !important;
-    line-height: 38px !important;
+    font-size: 2rem !important;
+    line-height: 2.375rem !important;
   }
 
   #information-widgets-right > .information-widget-datetime:nth-child(1) span {
-    font-size: 56px !important;
-    line-height: 56px !important;
+    font-size: 3.5rem !important;
+    line-height: 3.5rem !important;
   }
 }
 
@@ -543,15 +583,23 @@ html.mello-logout-moved .bookmark-group:has(#logout) {
   display: none;
 }
 
+.services-group > button {
+  min-width: 0;
+}
+
 .service-group-name {
+  min-width: 0;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+  hyphens: auto;
   align-items: baseline;
-  font: 600 26px/32px var(--m-serif) !important;
+  font: 600 1.625rem/1.231 var(--m-serif) !important;
   color: var(--m-ink) !important;
 }
 
 .service-group-name::before {
   content: counter(section, decimal-leading-zero);
-  font: 500 13px/20px var(--m-mono);
+  font: 500 0.8125rem/1.538 var(--m-mono);
   color: var(--m-accent);
   margin-right: var(--m-space-3);
 }
@@ -560,7 +608,7 @@ html.mello-logout-moved .bookmark-group:has(#logout) {
 .services-group > button > svg {
   opacity: 1 !important;
   color: var(--m-ink-subtle) !important;
-  font-size: 18px;
+  font-size: 1.125rem;
 }
 
 .services-list {
@@ -568,10 +616,10 @@ html.mello-logout-moved .bookmark-group:has(#logout) {
   gap: var(--m-space-3) !important;
 }
 
-@media (min-width: 768px) {
-  .services-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  }
+/* Two cards a row when there is room, one otherwise: the width follows
+   the text size, so a larger font never squeezes a card. */
+.services-list {
+  grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr)) !important;
 }
 
 .services-list {
@@ -619,12 +667,12 @@ html.mello-logout-moved .bookmark-group:has(#logout) {
 
 .service-name {
   padding: 0 var(--m-space-2) !important;
-  font: 600 17px/24px var(--m-sans);
+  font: 600 1.0625rem/1.412 var(--m-sans);
   color: var(--m-ink);
 }
 
 .service-description {
-  font: 400 14px/20px var(--m-sans) !important;
+  font: 400 0.875rem/1.429 var(--m-sans) !important;
   color: var(--m-ink-muted) !important;
   margin-top: 2px;
 }
@@ -669,19 +717,21 @@ html.mello-logout-moved .bookmark-group:has(#logout) {
 }
 
 .service-block-value {
-  font: 500 17px/24px var(--m-sans) !important;
+  font: 500 1.0625rem/1.412 var(--m-sans) !important;
   font-variant-numeric: tabular-nums;
   color: var(--m-ink);
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
 
 .service-block-label {
-  font: 600 12px/16px var(--m-sans) !important;
+  font: 600 0.75rem/1.333 var(--m-sans) !important;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--m-ink-muted);
   opacity: 1 !important;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
 
 /* Status dots: the accent when up, a muted red when down */
@@ -726,7 +776,7 @@ html.mello-logout-moved .bookmark-group:has(#logout) {
 }
 
 .service-card details summary > div {
-  font: 500 13px/20px var(--m-sans) !important;
+  font: 500 0.8125rem/1.538 var(--m-sans) !important;
 }
 
 .service-card details summary svg {
@@ -751,7 +801,7 @@ html.mello-logout-moved .bookmark-group:has(#logout) {
   column-gap: var(--m-space-4);
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 64em) {
   #bookmarks {
     display: block;
     padding-top: var(--m-space-4);
@@ -813,7 +863,7 @@ html.mello-logout-moved .bookmark-group:has(#logout) {
 
 .bookmark-name {
   white-space: nowrap;
-  font: 400 14px/20px var(--m-sans) !important;
+  font: 400 0.875rem/1.429 var(--m-sans) !important;
   color: var(--m-ink);
   padding: 6px 0 !important;
 }
@@ -823,7 +873,7 @@ html.mello-logout-moved .bookmark-group:has(#logout) {
 }
 
 .bookmark-description {
-  font: 400 13px/20px var(--m-sans) !important;
+  font: 400 0.8125rem/1.538 var(--m-sans) !important;
   color: var(--m-ink-muted) !important;
 }
 

@@ -7,8 +7,11 @@
 // 3. The log out link (bookmark id "logout" in bookmarks.yaml) moves to the
 //    top right corner, first in the keyboard order. Without this script it
 //    stays in the bookmark list.
+// 4. Accessibility fixes Homepage does not ship: pinch zoom allowed again,
+//    landmarks for screen readers, a name for the quick launch dialog, and
+//    the duplicate icon links of the tiles taken out of the tab order.
 //
-// Homepage renders with React, so all three are reapplied on a timer: the dots
+// Homepage renders with React, so everything is reapplied on a timer: the dots
 // appear as the checks come back and change when a service goes down.
 (function mello() {
   const NAME = "Melvin";
@@ -35,7 +38,7 @@
     if (!source || !wrapper) return;
     let bar = document.getElementById("mello-topbar");
     if (!bar) {
-      bar = document.createElement("div");
+      bar = document.createElement("header");
       bar.id = "mello-topbar";
       const link = document.createElement("a");
       link.id = "mello-logout";
@@ -52,6 +55,29 @@
     const name = source.querySelector(".bookmark-name")?.textContent?.trim() || "Log out";
     if (link.getAttribute("href") !== source.href) link.setAttribute("href", source.href);
     if (link.lastChild.textContent !== name) link.lastChild.textContent = name;
+  }
+
+  function setAttrs(el, attrs) {
+    if (!el) return;
+    for (const [k, v] of Object.entries(attrs)) {
+      if (el.getAttribute(k) !== v) el.setAttribute(k, v);
+    }
+  }
+
+  function accessibility() {
+    // Homepage sets maximum-scale=1, which blocks pinch zoom (WCAG 1.4.4).
+    setAttrs(document.querySelector('meta[name="viewport"]'), {
+      content: "width=device-width, initial-scale=1",
+    });
+    setAttrs(document.getElementById("information-widgets"), { role: "complementary", "aria-label": "Aujourd'hui" });
+    setAttrs(document.getElementById("layout-groups"), { role: "main" });
+    setAttrs(document.getElementById("bookmarks"), { role: "navigation", "aria-label": "Liens" });
+    setAttrs(document.getElementById("footer"), { role: "contentinfo" });
+    setAttrs(document.querySelector('#inner_wrapper [role="dialog"]'), { "aria-label": "Recherche rapide" });
+    // The icon of a tile links to the same place as its name: one tab stop.
+    document.querySelectorAll("a.service-icon").forEach((a) => {
+      setAttrs(a, { tabindex: "-1", "aria-hidden": "true" });
+    });
   }
 
   // A tile is down when one of its dots is red or orange, up when all its
@@ -72,10 +98,12 @@
 
   function sentence(tiles) {
     const down = tiles.filter((t) => t.state === "down").map((t) => t.name);
+    // At most two names: the red rings on the tiles show the rest.
     if (down.length === 1) return ["attention", `${down[0]} dort.`];
-    if (down.length > 1) {
-      const last = down.pop();
-      return ["attention", `${down.join(", ")} et ${last} dorment.`];
+    if (down.length === 2) return ["attention", `${down[0]} et ${down[1]} dorment.`];
+    if (down.length === 3) return ["attention", `${down[0]}, ${down[1]} et un autre service dorment.`];
+    if (down.length > 3) {
+      return ["attention", `${down[0]}, ${down[1]} et ${down.length - 2} autres services dorment.`];
     }
     if (tiles.length === 0 || tiles.some((t) => t.state === "unknown")) {
       return ["waiting", "Je fais le tour des services…"];
@@ -102,6 +130,7 @@
     greeting();
     status();
     logout();
+    accessibility();
   }
 
   tick();

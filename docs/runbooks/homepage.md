@@ -23,7 +23,16 @@ The page wears Mello, the personal design system: cream paper, ink, one blue acc
 - **Top right**, the log out button. It is the bookmark with `id: logout` in `bookmarks.yaml`, moved there by `custom.js` and placed first in the keyboard order; without the script it stays in the Session group.
 - **On a phone**, one column: log out, the carnet, the services, the bookmarks last.
 
-Accessibility rules the CSS keeps: text at least 4.5:1 on the paper (`ink-subtle` only for icons and chevrons), a visible focus outline on every link and field, a service that is down shown by a ring around its dot as well as its colour, the greeting exposed as the page heading, and no animation when the system asks for reduced motion.
+Accessibility rules the CSS and `custom.js` keep (checked with axe-core, at widths from 320 to 1920px, with the browser font at 200%, with the fonts blocked, and with every service down):
+
+- pinch zoom allowed (Homepage blocks it: `custom.js` fixes the viewport tag);
+- landmarks for screen readers: header, main (services), complementary (the carnet), navigation (bookmarks), footer; the quick launch dialog has a name;
+- one tab stop per tile (the icon link, a duplicate of the name link, is taken out);
+- sizes in `rem` and breakpoints in `em`: a larger browser font enlarges the text and switches the layout to one column instead of squeezing it;
+- a failing top widget (cluster, weather) shows one quiet line at the bottom of the carnet;
+- the status sentence names two services at most ("Proxmox, Router et 3 autres services dorment.").
+
+Other rules: text at least 4.5:1 on the paper (`ink-subtle` only for icons and chevrons), a visible focus outline on every link and field, a service that is down shown by a ring around its dot as well as its colour, the greeting exposed as the page heading, and no animation when the system asks for reduced motion.
 
 | File | Role |
 | --- | --- |
