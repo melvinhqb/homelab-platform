@@ -15,7 +15,7 @@ SOPS_AGE_KEY_FILE ?= $(HOME)/.config/sops/age/keys.txt
 TERRAFORM     = test -f $(TF_ENV) || { echo "Missing $(TF_ENV) (Proxmox credentials)"; exit 1; }; \
                 set -a && . ./$(TF_ENV) && set +a && terraform -chdir=$(TF_DIR)
 
-.PHONY: help rebuild tf-apply destroy inventory known-hosts-reset ansible bootstrap sops-key argocd-ui tf-check ansible-check platform-check
+.PHONY: help rebuild tf-apply proxmox-sso destroy inventory known-hosts-reset ansible bootstrap sops-key argocd-ui tf-check ansible-check platform-check
 
 rebuild: ## Recreate the whole platform: VMs, inventory, k3s, then ArgoCD (AUTO_APPROVE=1 to skip the prompt)
 	$(TERRAFORM) init -input=false
@@ -28,6 +28,13 @@ rebuild: ## Recreate the whole platform: VMs, inventory, k3s, then ArgoCD (AUTO_
 tf-apply: ## Apply the Terraform configuration (VMs and LAN DNS records), showing the plan first
 	$(TERRAFORM) init -input=false
 	$(TERRAFORM) apply
+
+proxmox-sso: ## Configure Authelia single sign-on on the Proxmox host (realm, admins group)
+	@set -a && . ./$(TF_ENV) && set +a; \
+	host=$$(echo "$$PROXMOX_VE_ENDPOINT" | sed -E 's#^https?://([^:/]+).*#\1#'); \
+	secret=$$(sops -d --extract '["stringData"]["clientSecret"]' platform/authelia/proxmox-client.sops.yaml); \
+	{ printf 'CLIENT_SECRET=%s\n' "$$secret"; cat scripts/proxmox-sso.sh; } | \
+		ssh root@$$host 'read -r line; export "$$line"; bash -s'
 
 destroy: ## Destroy every VM of the cluster and the LAN DNS records (always asks for confirmation)
 	$(TERRAFORM) destroy

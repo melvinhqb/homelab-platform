@@ -1,6 +1,9 @@
 # Copy this file to terraform.tfvars (ignored by Git) and adapt it to your network.
 
 gateway        = "10.0.0.1"
+
+# Published as pve.home.<zone> (terraform/dns.tf)
+proxmox_host_ip = "10.0.0.10"
 vm_user        = "admin"
 ssh_public_key = "ssh-ed25519 AAAA... user@host"
 

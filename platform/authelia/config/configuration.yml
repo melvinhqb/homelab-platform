@@ -1,0 +1,128 @@
+# Authelia: single sign-on with two-factor authentication for the LAN names.
+# Reference: https://www.authelia.com/configuration/
+#
+# Every secret comes from files or environment variables fed by the
+# SOPS-encrypted Secrets of this folder (*_FILE variables in deployment.yaml,
+# and the `secret` template filter below). Nothing secret is written here.
+
+theme: auto
+
+server:
+  address: tcp://:9091/
+  # Docker HEALTHCHECK helper, written to /app at startup: not used by
+  # Kubernetes (probes on /api/health), and the root filesystem is read-only.
+  disable_healthcheck: true
+
+log:
+  level: info
+
+totp:
+  issuer: home.melvinhqb.com
+
+# Passwords cannot be reset or changed from the portal: the users file is
+# read-only, edited in Git (users.sops.yaml).
+authentication_backend:
+  password_reset:
+    disable: true
+  password_change:
+    disable: true
+  file:
+    path: /config/users/users_database.yml
+    watch: false
+
+# Everything under home.melvinhqb.com needs a password and a second factor,
+# and only members of `admins`. Anything not listed is denied.
+access_control:
+  default_policy: deny
+  rules:
+    - domain:
+        - home.melvinhqb.com
+        - "*.home.melvinhqb.com"
+      subject: "group:admins"
+      policy: two_factor
+
+session:
+  cookies:
+    - domain: home.melvinhqb.com
+      authelia_url: https://auth.home.melvinhqb.com
+      default_redirection_url: https://home.melvinhqb.com
+      expiration: 12h
+      inactivity: 2h
+      # "Remember me" on the login page keeps the session for a week.
+      remember_me: 1w
+
+# Ban an account for 10 minutes after 5 failures in 2 minutes.
+regulation:
+  max_retries: 5
+  find_time: 2m
+  ban_time: 10m
+
+# Second-factor registrations and the OIDC state. SQLite on a small volume:
+# losing it only means registering the second factor again.
+storage:
+  local:
+    path: /data/db.sqlite3
+
+# One-time codes (second-factor registration, new device) are sent by email.
+# Address and password come from the authelia-env and authelia-secrets Secrets.
+notifier:
+  smtp:
+    address: submission://mail.infomaniak.com:587
+    subject: "[Homelab] {title}"
+
+identity_providers:
+  oidc:
+    jwks:
+      - key_id: main
+        algorithm: RS256
+        use: sig
+        key: {{ secret "/secrets/oidc-jwks.pem" | mindent 10 "|" | msquote }}
+    # Proxmox reads the user name and groups from the ID token.
+    claims_policies:
+      proxmox:
+        id_token: [preferred_username, groups, email, name]
+    clients:
+      # ArgoCD: https://www.authelia.com/integration/openid-connect/clients/argocd/
+      # The client secret itself is in argocd-oidc.sops.yaml; only its
+      # digest is here.
+      - client_id: argocd
+        client_name: Argo CD
+        client_secret: {{ secret "/secrets/argocd-client-secret-digest" | msquote }}
+        public: false
+        authorization_policy: two_factor
+        # Consent asked once (with "remember"), then valid for a year: with an
+        # Authelia session, opening ArgoCD logs in with no click.
+        consent_mode: pre-configured
+        pre_configured_consent_duration: 1y
+        require_pkce: false
+        pkce_challenge_method: ""
+        redirect_uris:
+          - https://argocd.home.melvinhqb.com/auth/callback
+        scopes: [openid, groups, email, profile]
+        response_types: [code]
+        grant_types: [authorization_code]
+        access_token_signed_response_alg: none
+        userinfo_signed_response_alg: none
+        token_endpoint_auth_method: client_secret_basic
+      # Proxmox: https://www.authelia.com/integration/openid-connect/clients/proxmox/
+      # The realm on the Proxmox side is set by `make proxmox-sso`. Proxmox
+      # sends the address it was opened with as redirect URI: SSO only works
+      # from https://pve.home.melvinhqb.com:8006, not from the IP address.
+      - client_id: proxmox
+        client_name: Proxmox VE
+        client_secret: {{ secret "/secrets/proxmox-client-secret-digest" | msquote }}
+        public: false
+        authorization_policy: two_factor
+        consent_mode: pre-configured
+        pre_configured_consent_duration: 1y
+        require_pkce: true
+        pkce_challenge_method: S256
+        claims_policy: proxmox
+        redirect_uris:
+          - https://pve.home.melvinhqb.com:8006
+        scopes: [openid, profile, email, groups]
+        response_types: [code]
+        grant_types: [authorization_code]
+        access_token_signed_response_alg: none
+        userinfo_signed_response_alg: none
+        token_endpoint_auth_method: client_secret_basic

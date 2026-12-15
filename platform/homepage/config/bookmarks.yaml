@@ -1,5 +1,13 @@
 # Plain links. Reference: https://gethomepage.dev/configs/bookmarks/
 
+# Ends the Authelia session: Homepage, Traefik and every service behind
+# Authelia are logged out. ArgoCD keeps its own session until its token
+# expires (1 hour at most); logging out of ArgoCD logs out everything.
+- Session:
+    - Log out:
+        - icon: mdi-logout
+          href: https://auth.home.melvinhqb.com/logout?rd=https%3A%2F%2Fhome.melvinhqb.com%2F
+
 - Code:
     - homelab-platform:
         - icon: github.svg

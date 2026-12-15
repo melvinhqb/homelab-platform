@@ -1,0 +1,28 @@
+# Client secret of ArgoCD at Authelia (OIDC). Read by argocd-cm as
+# $argocd-oidc-authelia:clientSecret: ArgoCD only reads Secrets labelled
+# app.kubernetes.io/part-of: argocd. Its digest is in secrets.sops.yaml.
+apiVersion: v1
+kind: Secret
+metadata:
+    name: argocd-oidc-authelia
+    namespace: argocd
+    labels:
+        app.kubernetes.io/part-of: argocd
+type: Opaque
+stringData:
+    clientSecret: ENC[AES256_GCM,data:4w5C2rGlQ3lu5KgswGzZSmI8IqanivwMpdstCPhbT0Tsg1wQ+Wt1DDv9z797KYkdNqz01DSfIN8548yUqAUj+g==,iv:sVCY0jCLqvkKZFgFd61Rwx9ERXhYk0eKLAZwrvu/b9U=,tag:lpcPDlNRv9YET2aXChpeng==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBORmNBUWNuYmJXMTdmV1I1
+            WmorTXpSbWZPdi9Fc28zcCtjc29ITlNwbUNZCkNtSllFWkJuTDVMbjhOOWZxZyt2
+            QXNSaUZYelUrUWpQeXRWTTJRemV6NXMKLS0tIEx2RVdKRkNOL21Sb3RSM0lXSTFF
+            Rnk4a0FVdW1xZWJxcTdsYmdoUkhRNW8KhSjmc1ueOT0XcrOa7WszI2kBnyiWj9sl
+            hlZTuPRGo5k+EquVdmPWDh6TFlrdiNLPAtbN5UAFyQE10iPYY5ZoPQ==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1neps2jk3audtx6hk4crqnf3qa03kmrxpcet0du4cqsp77svf69es6n4v6m
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-15T13:26:04Z"
+    mac: ENC[AES256_GCM,data:dJwqKcwtRhEOE1YKVi/I1F3rA+p7Ip+wBtrblFlBaqzEvnSaQkzMyzJhIub2RpdOrmufCcNCuvAlfJkyyBDZwISD2QbCpl+Hx2iQWCEqYAMxW+tXD7y5aUmVXIcBuOiIs4PCJX1Yc2buZrAHyJnAYChaYRD6y8jRBqSpFiQUuZY=,iv:Ni9Fd1X/exQ+aIWOjprc83e6qvBc6PKVCNYU5qQ4nG0=,tag:MpMFcEBhvimbtcjIKtdzuQ==,type:str]
+    version: 3.13.3

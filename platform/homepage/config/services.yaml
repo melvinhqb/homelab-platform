@@ -31,7 +31,9 @@
     - ArgoCD:
         icon: argo-cd.svg
         description: GitOps, deploys everything from Git
-        href: https://argocd.home.melvinhqb.com
+        # Starts the Authelia login directly: with an Authelia session, ArgoCD
+        # opens already logged in, without its login page.
+        href: https://argocd.home.melvinhqb.com/auth/login?return_url=https%3A%2F%2Fargocd.home.melvinhqb.com%2Fapplications
         namespace: argocd
         app: argocd-server
         showStats: true
@@ -50,8 +52,16 @@
         showStats: true
         widget:
           type: traefik
-          # Reaches the API through the traefik Service (platform/traefik).
-          url: https://traefik.kube-system.svc
+          # In-cluster API Service (platform/traefik), not behind Authelia.
+          url: http://traefik-api.kube-system.svc:8080
+    - Authelia:
+        icon: authelia.svg
+        description: Single sign-on, second factor, log out
+        href: https://auth.home.melvinhqb.com
+        namespace: authelia
+        app: authelia
+        showStats: true
+        siteMonitor: http://authelia.authelia.svc/api/health
     - Homepage:
         icon: homepage.svg
         description: This page
