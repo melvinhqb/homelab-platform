@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-rbac-cm
+data:
+  # The homepage account can only read Applications (sync and health status).
+  policy.csv: |
+    p, role:homepage, applications, get, */*, allow
+    g, homepage, role:homepage

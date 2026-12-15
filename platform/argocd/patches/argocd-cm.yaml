@@ -5,3 +5,6 @@ metadata:
 data:
   # Required by KSOPS, which runs as a kustomize exec plugin.
   kustomize.buildOptions: "--enable-alpha-plugins --enable-exec"
+  # Local account for the Homepage widget: API tokens only, no UI login.
+  # Its rights are in argocd-rbac-cm.yaml.
+  accounts.homepage: apiKey

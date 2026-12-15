@@ -1,0 +1,25 @@
+# Top bar. Reference: https://gethomepage.dev/widgets/
+
+- kubernetes:
+    cluster:
+      show: true
+      cpu: true
+      memory: true
+      showLabel: true
+      label: k3s
+    nodes:
+      show: true
+      cpu: true
+      memory: true
+      showLabel: true
+
+- datetime:
+    text_size: xl
+    format:
+      dateStyle: full
+      timeStyle: short
+      hour12: false
+
+- search:
+    provider: duckduckgo
+    target: _blank

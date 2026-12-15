@@ -148,6 +148,7 @@ platform/       everything ArgoCD deploys
 ├── root.yaml   root application (app of apps), applied by make bootstrap
 ├── apps/       one ArgoCD Application per component
 ├── argocd/     ArgoCD itself, with KSOPS for encrypted secrets
+├── homepage/   LAN dashboard (Homepage), see docs/runbooks/homepage.md
 └── sops-check/ smoke test: one SOPS-encrypted Secret
 apps/           application deployments (staging, production)
 docs/
