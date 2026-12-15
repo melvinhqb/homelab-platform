@@ -76,3 +76,5 @@ ansible/inventory/hosts.yml
 # --- Homepage ---
 # Written by a local preview (docs/runbooks/homepage.md)
 platform/homepage/config/logs/
+# Default file Homepage creates at start (local preview); this lab has no Proxmox config there.
+platform/homepage/config/proxmox.yaml
