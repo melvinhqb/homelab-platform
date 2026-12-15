@@ -1,0 +1,23 @@
+# Configuration of the Traefik bundled with k3s (installed by k3s, not by
+# ArgoCD): chart values and the dashboard route.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: traefik
+  namespace: argocd
+  finalizers:
+    # Deleting this Application also deletes what it deployed.
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/melvinhqb/homelab-platform.git
+    targetRevision: main
+    path: platform/traefik
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: kube-system
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

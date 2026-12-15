@@ -1,7 +1,8 @@
-# ArgoCD UI on the LAN: https://argocd.home.melvinhqb.com (name resolved on the
-# LAN only, see docs/runbooks/homepage.md). Traefik terminates TLS with its
-# default self-signed certificate, then talks HTTPS to argocd-server, whose
-# certificate is self-signed too: hence the ServersTransport.
+# ArgoCD UI on the LAN: https://argocd.home.melvinhqb.com (see
+# docs/runbooks/lan-dns.md). Traefik terminates TLS with the Let's Encrypt
+# certificate (platform/tls), then talks HTTPS to argocd-server, whose own
+# certificate is self-signed: hence the ServersTransport. http:// is
+# redirected to https:// by Traefik for every name (platform/traefik).
 apiVersion: traefik.io/v1alpha1
 kind: ServersTransport
 metadata:
@@ -24,28 +25,3 @@ spec:
           port: 443
           scheme: https
           serversTransport: argocd-server
----
-# http:// is redirected to https://: the admin password never travels in clear.
-apiVersion: traefik.io/v1alpha1
-kind: Middleware
-metadata:
-  name: redirect-https
-spec:
-  redirectScheme:
-    scheme: https
-    permanent: true
----
-apiVersion: traefik.io/v1alpha1
-kind: IngressRoute
-metadata:
-  name: argocd-server-http
-spec:
-  entryPoints: ["web"]
-  routes:
-    - kind: Rule
-      match: Host(`argocd.home.melvinhqb.com`)
-      middlewares:
-        - name: redirect-https
-      services:
-        - name: noop@internal
-          kind: TraefikService

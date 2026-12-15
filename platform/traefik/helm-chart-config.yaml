@@ -1,0 +1,19 @@
+# Extra values for the k3s Traefik chart, merged by the k3s Helm controller.
+# Changing them redeploys Traefik (a few seconds without ingress).
+apiVersion: helm.cattle.io/v1
+kind: HelmChartConfig
+metadata:
+  name: traefik
+spec:
+  valuesContent: |-
+    ports:
+      web:
+        # Every http:// request is redirected to https://, where Traefik
+        # serves the Let's Encrypt certificate (platform/tls). The chart wants
+        # an entry point name and turns it into its exposed port (443).
+        http:
+          redirections:
+            entryPoint:
+              to: websecure
+              scheme: https
+              permanent: true

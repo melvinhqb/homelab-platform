@@ -16,8 +16,6 @@ Every change to `config/` produces a new ConfigMap name, so ArgoCD rolls the pod
 
 Every device of the home network resolves `home.melvinhqb.com` and `*.home.melvinhqb.com` to the k3s nodes: see [LAN names](lan-dns.md). From outside the LAN, the names resolve but lead nowhere.
 
-The browser warns about the ArgoCD certificate: it is Traefik's default self-signed one. Accept it once. Trusted certificates come with cert-manager (see the extensions in the README).
-
 ## Create the API tokens
 
 The widgets need two read-only tokens. Store them in the secret, never in `config/`.
