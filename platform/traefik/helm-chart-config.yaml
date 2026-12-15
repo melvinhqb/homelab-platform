@@ -27,3 +27,6 @@ spec:
         # Lets IngressRoutes of any namespace use the Authelia middleware
         # (authelia/forwardauth).
         allowCrossNamespace: true
+        # Lets a route target a host outside the cluster by its DNS name
+        # (the Proxmox host, platform/proxmox).
+        allowExternalNameServices: true

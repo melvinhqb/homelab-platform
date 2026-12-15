@@ -1,0 +1,24 @@
+# Proxmox behind Traefik: https://pve.home.melvinhqb.com, with the Let's
+# Encrypt certificate and no port to type. Proxmox itself is not in the
+# cluster: Traefik forwards to the host (pve-host.home.melvinhqb.com:8006).
+# Direct access to the host stays possible, as break-glass, when the cluster
+# is down: https://pve-host.home.melvinhqb.com:8006 (local accounts).
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: proxmox
+resources:
+  - namespace.yaml
+  - service.yaml
+  - servers-transport.yaml
+  - ingressroute.yaml
+configMapGenerator:
+  # The Proxmox cluster CA (public certificate, /etc/pve/pve-root-ca.pem):
+  # Traefik checks the host's certificate against it instead of skipping
+  # verification.
+  - name: pve-root-ca
+    files:
+      - ca.crt=pve-root-ca.pem
+    options:
+      # Referenced by name from the ServersTransport, which kustomize does
+      # not rewrite: keep the name fixed.
+      disableNameSuffixHash: true

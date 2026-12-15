@@ -6,7 +6,7 @@
 | --- | --- |
 | Homepage, Traefik dashboard | Traefik asks Authelia about every request (forward-auth middleware) |
 | ArgoCD | ArgoCD logs in with Authelia (OpenID Connect): **Log in via Authelia** button |
-| Proxmox | Proxmox logs in with Authelia (OpenID Connect): realm **authelia** on its login page, at https://pve.home.melvinhqb.com:8006 |
+| Proxmox | Proxmox logs in with Authelia (OpenID Connect): realm **authelia** on its login page, at https://pve.home.melvinhqb.com |
 
 Only members of the `admins` group get in, with two factors. Everything else under `home.melvinhqb.com` is denied.
 
@@ -30,7 +30,7 @@ It sends the client secret ([`platform/authelia/proxmox-client.sops.yaml`](../..
 - the realm `authelia`, default on the login page. Users are created on first login as `<user>@authelia`;
 - the group `admins-authelia`, Administrator on `/`. Proxmox fills it from the Authelia `groups` claim at each login.
 
-Open Proxmox at **https://pve.home.melvinhqb.com:8006**: Proxmox sends the address it was opened with to Authelia, which only accepts this one. From the IP address, use the local accounts (`root@pam`). They stay as break-glass access if Authelia is down.
+Open Proxmox at **https://pve.home.melvinhqb.com** (through Traefik, see [`platform/proxmox/`](../../platform/proxmox/)): Proxmox sends the address it was opened with to Authelia, which only accepts this one. If the cluster is down, Traefik and Authelia are too: open the host directly at **https://pve-host.home.melvinhqb.com:8006** (or its IP address) and use a local account (`root@pam`, `melvin@pve`).
 
 The Terraform token cannot do this: managing realms and permissions needs `Permissions.Modify`, which would let it grant itself any right.
 

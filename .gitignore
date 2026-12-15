@@ -21,6 +21,9 @@ override.tf.json
 
 # --- Keys & secrets ---
 *.pem
+# Exception: public CA certificate of the Proxmox cluster (no private key),
+# trusted by Traefik to check the host (platform/proxmox).
+!platform/proxmox/pve-root-ca.pem
 *.key
 *.crt
 *.p12
