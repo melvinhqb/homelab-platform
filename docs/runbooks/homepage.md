@@ -6,11 +6,46 @@
 | --- | --- |
 | `config/services.yaml` | Service tiles, with their widgets and pod states |
 | `config/bookmarks.yaml` | Plain links |
-| `config/widgets.yaml` | Top bar: cluster resources, date, search |
+| `config/widgets.yaml` | Greeting, cluster, clock, date, weather, search |
 | `config/settings.yaml` | Title, theme, layout of the groups |
+| `config/custom.css`, `config/custom.js` | The Mello layout and look, greeting and status sentence |
+| `mello/` | Fonts and favicon, served under `/mello/` |
 | `secret.sops.yaml` | `HOMEPAGE_VAR_*` values: API tokens and LAN addresses |
 
 Every change to `config/` produces a new ConfigMap name, so ArgoCD rolls the pod out as soon as the change is merged.
+
+## The Mello look
+
+The page wears Mello, the personal design system: cream paper, ink, one blue accent, serif titles, hairlines instead of shadows. It is laid out like a notebook next to a journal:
+
+- **Left, "le carnet"**: "Bonjour, Melvin." ("Bonsoir" from 18:00), a sentence that says whether every service is up ("Tout est réveillé." or "Proxmox dort."), the clock, the date, the weather, the search, the cluster meters, then the bookmarks as a table of contents.
+- **Right, the services**, in numbered sections ("01 Infrastructure"), cards two by two, figures in an even grid.
+- **Top right**, the log out button. It is the bookmark with `id: logout` in `bookmarks.yaml`, moved there by `custom.js` and placed first in the keyboard order; without the script it stays in the Session group.
+- **On a phone**, one column: log out, the carnet, the services, the bookmarks last.
+
+Accessibility rules the CSS and `custom.js` keep (checked with axe-core, at widths from 320 to 1920px, with the browser font at 200%, with the fonts blocked, and with every service down):
+
+- pinch zoom allowed (Homepage blocks it: `custom.js` fixes the viewport tag);
+- landmarks for screen readers: header, main (services), complementary (the carnet), navigation (bookmarks), footer; the quick launch dialog has a name;
+- one tab stop per tile (the icon link, a duplicate of the name link, is taken out);
+- sizes in `rem` and breakpoints in `em`: a larger browser font enlarges the text and switches the layout to one column instead of squeezing it;
+- a failing top widget (cluster, weather) shows one quiet line at the bottom of the carnet;
+- the status sentence names two services at most ("Proxmox, Router et 3 autres services dorment.").
+
+Other rules: text at least 4.5:1 on the paper (`ink-subtle` only for icons and chevrons), a visible focus outline on every link and field, a service that is down shown by a ring around its dot as well as its colour, the greeting exposed as the page heading, and no animation when the system asks for reduced motion.
+
+| File | Role |
+| --- | --- |
+| `settings.yaml` | Base: fixed light theme, `stone` palette, hairline cards, status dots, favicon. The bookmark groups stay out of `layout` so that they render apart and can move to the left column. |
+| `widgets.yaml` | Greeting, cluster meters, clock and date (two `datetime` widgets), weather (Open-Meteo), search |
+| `custom.css` | The layout and the Mello look. It repaints the `stone` palette with the Mello neutrals, so every Homepage text and hover follows. |
+| `custom.js` | The greeting by the hour, the status sentence read from the status dots, the log out button |
+
+**Weather**: no position is stored in this public repository. The browser asks for its location once per device (HTTPS only); the widget then shows the temperature and the sky. To use a fixed place instead, put `HOMEPAGE_VAR_WEATHER_LATITUDE` and `HOMEPAGE_VAR_WEATHER_LONGITUDE` in the secret and add `latitude` / `longitude` to the `openmeteo` widget.
+
+**Fonts**: Source Serif 4 and IBM Plex Sans (Latin subset, SIL Open Font License) come from [Fontsource](https://fontsource.org) and are served by Homepage itself from `mello/`: the page makes no request to a font CDN. IBM Plex Mono ships with Homepage.
+
+`custom.css` targets the stable hooks (`service-*`, `bookmark-*`, `information-widget-*`, ids) rather than the Tailwind classes, which change between versions. It holds no secret and no URL: Homepage serves it without login when its own auth is on. After a Homepage upgrade, preview the page (see below) and check both columns and the phone layout.
 
 ## Reach the page from the LAN
 
@@ -76,11 +111,12 @@ Replace the values, save, then commit and open a PR. The Secret carries `kustomi
 
 ## Preview a change locally
 
-Render the page from the working copy before opening a PR. The Kubernetes widgets stay empty outside the cluster:
+Render the page from the working copy before opening a PR. The Kubernetes widgets and the dots stay empty outside the cluster, and the service widgets show an error:
 
 ```bash
 docker run --rm -p 127.0.0.1:3000:3000 \
   -v "$PWD/platform/homepage/config:/app/config" \
+  -v "$PWD/platform/homepage/mello:/app/public/mello:ro" \
   -e HOMEPAGE_ALLOWED_HOSTS=localhost:3000 \
   ghcr.io/gethomepage/homepage:v2.10.0
 ```

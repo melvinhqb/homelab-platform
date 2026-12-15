@@ -63,7 +63,7 @@
         showStats: true
         siteMonitor: http://authelia.authelia.svc/api/health
     - Homepage:
-        icon: homepage.svg
+        icon: homepage.png
         description: This page
         href: https://github.com/melvinhqb/homelab-platform/tree/main/platform/homepage
         namespace: homepage

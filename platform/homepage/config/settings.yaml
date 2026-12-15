@@ -1,13 +1,25 @@
 # Look and layout of the page. Reference: https://gethomepage.dev/configs/settings/
+#
+# The look is the Mello design system (see docs/runbooks/homepage.md): these
+# settings set the base, custom.css does the rest. The content of the page
+# lives in services.yaml, bookmarks.yaml and widgets.yaml.
 title: Homelab
-favicon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/homepage.svg
-theme: dark
-color: slate
-headerStyle: boxed
+# Served from ../mello/ (mounted on /app/public/mello).
+favicon: /mello/favicon.svg
+# One fixed theme, Mello "Papier": custom.css repaints the stone palette
+# with the Mello neutrals.
+theme: light
+color: stone
+headerStyle: clean
+cardStyle: hairline
+blockStyle: refined
 statusStyle: dot
 hideVersion: true
+disableIndexing: true
 language: fr
-# Groups not listed here keep the default style.
+# Service groups, in this order. The bookmark groups are left out on purpose:
+# Homepage then renders them apart (#bookmarks), and custom.css moves them
+# to the left column, under the clock.
 layout:
   Infrastructure:
     icon: mdi-server-network
@@ -21,11 +33,3 @@ layout:
     icon: mdi-application-brackets
     style: row
     columns: 3
-  Session:
-    icon: mdi-account-circle
-  Code:
-    icon: mdi-github
-  Cloud:
-    icon: mdi-cloud-outline
-  Docs:
-    icon: mdi-book-open-variant

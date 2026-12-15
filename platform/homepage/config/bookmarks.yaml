@@ -5,7 +5,9 @@
 # expires (1 hour at most); logging out of ArgoCD logs out everything.
 - Session:
     - Log out:
-        - icon: mdi-logout
+        # custom.js shows this link in the top right corner of the page.
+        - id: logout
+          icon: mdi-logout
           href: https://auth.home.melvinhqb.com/logout?rd=https%3A%2F%2Fhome.melvinhqb.com%2F
 
 - Code:
@@ -35,7 +37,7 @@
 
 - Docs:
     - Homepage:
-        - icon: homepage.svg
+        - icon: homepage.png
           href: https://gethomepage.dev
     - ArgoCD:
         - icon: argo-cd.svg
