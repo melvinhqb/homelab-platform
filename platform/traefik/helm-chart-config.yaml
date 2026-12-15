@@ -8,11 +8,12 @@ spec:
   valuesContent: |-
     ports:
       web:
-        # Every http:// request is redirected to https:// (port 443), where
-        # Traefik serves the Let's Encrypt certificate (platform/tls).
+        # Every http:// request is redirected to https://, where Traefik
+        # serves the Let's Encrypt certificate (platform/tls). The chart wants
+        # an entry point name and turns it into its exposed port (443).
         http:
           redirections:
             entryPoint:
-              to: ":443"
+              to: websecure
               scheme: https
               permanent: true
