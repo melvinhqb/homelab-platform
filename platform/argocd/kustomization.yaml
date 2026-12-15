@@ -6,6 +6,7 @@ namespace: argocd
 resources:
   - namespace.yaml
   - https://raw.githubusercontent.com/argoproj/argo-cd/v3.5.7/manifests/install.yaml
+  - ingressroute.yaml
 patches:
   # Dex, notifications and ApplicationSet are not used: drop them to save memory.
   - path: patches/remove-unused-components.yaml

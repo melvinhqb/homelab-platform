@@ -14,15 +14,23 @@ Every change to `config/` produces a new ConfigMap name, so ArgoCD rolls the pod
 
 ## Reach the page from the LAN
 
-The name does not resolve on the Internet. Point it at a node's LAN address, where Traefik listens on port 80:
+The LAN names below do not resolve on the Internet. Point them at a node's LAN address, where Traefik listens on ports 80 and 443:
+
+| Name | Serves | Defined in |
+| --- | --- | --- |
+| `homepage.melvinhqb.com` | Homepage (HTTP) | `platform/homepage/ingress.yaml` |
+| `argocd.melvinhqb.com` | ArgoCD UI (HTTPS, self-signed certificate) | `platform/argocd/ingressroute.yaml` |
+| `traefik.melvinhqb.com` | Traefik dashboard (HTTP, read-only) | `platform/traefik-dashboard/` |
 
 - **One workstation:** add this line to `/etc/hosts`:
 
   ```
-  <node IP>  homepage.melvinhqb.com
+  <node IP>  homepage.melvinhqb.com argocd.melvinhqb.com traefik.melvinhqb.com
   ```
 
-- **Whole LAN:** add the same record to the local DNS (router or Pi-hole), if it supports local records.
+- **Whole LAN:** add the same records to the local DNS (router or Pi-hole), if it supports local records.
+
+The browser warns about the ArgoCD certificate: it is Traefik's default self-signed one. Accept it once. Trusted certificates come with cert-manager (see the extensions in the README).
 
 Any node works, because ServiceLB exposes Traefik on all of them.
 
