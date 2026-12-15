@@ -52,12 +52,14 @@ spec:
             # SMTP username and sender address.
             - secretRef:
                 name: authelia-env
+          # About 70 Mi at rest, plus 64 Mi for each argon2id password check
+          # (login): 128 Mi got the pod OOM-killed on login.
           resources:
             requests:
               cpu: 10m
-              memory: 32Mi
+              memory: 96Mi
             limits:
-              memory: 128Mi
+              memory: 256Mi
           startupProbe:
             httpGet:
               path: /api/health
