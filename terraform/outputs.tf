@@ -39,3 +39,8 @@ output "ansible_inventory" {
     }
   })
 }
+
+output "lan_domain" {
+  description = "Domain of the LAN-only names (resolves to the k3s nodes)"
+  value       = "${var.lan_subdomain}.${var.dns_zone}"
+}

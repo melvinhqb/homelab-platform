@@ -81,7 +81,7 @@ flowchart LR
 - On the workstation: Terraform, Ansible, `kubectl`, `sops`, `age`, and an SSH key loaded in `ssh-agent`.
 - An age key in `~/.config/sops/age/keys.txt`, used to encrypt and decrypt the secrets committed in this repository. See [the SOPS runbook](docs/runbooks/sops-age.md).
 - `terraform/terraform.tfvars`, created from [`terraform.tfvars.example`](terraform/terraform.tfvars.example).
-- `terraform/.env` with the Proxmox credentials, created from [`terraform/.env.example`](terraform/.env.example). Both files are git-ignored:
+- `terraform/.env` with the Proxmox credentials and the Cloudflare API token (DNS edit on the zone, see [LAN names](docs/runbooks/lan-dns.md)), created from [`terraform/.env.example`](terraform/.env.example). Both files are git-ignored:
 
   ```bash
   cp terraform/.env.example terraform/.env && chmod 600 terraform/.env
