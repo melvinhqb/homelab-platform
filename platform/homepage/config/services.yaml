@@ -31,7 +31,7 @@
     - ArgoCD:
         icon: argo-cd.svg
         description: GitOps, deploys everything from Git
-        href: https://argocd.melvinhqb.com
+        href: https://argocd.home.melvinhqb.com
         namespace: argocd
         app: argocd-server
         showStats: true
@@ -44,7 +44,7 @@
     - Traefik:
         icon: traefik.svg
         description: Ingress controller bundled with k3s
-        href: http://traefik.melvinhqb.com
+        href: http://traefik.home.melvinhqb.com
         namespace: kube-system
         app: traefik
         showStats: true

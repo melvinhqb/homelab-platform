@@ -12,3 +12,7 @@ provider "proxmox" {
     username = "root"
   }
 }
+
+# Reads CLOUDFLARE_API_TOKEN from the environment (terraform/.env).
+# The token only needs Zone > DNS > Edit on the lab's zone.
+provider "cloudflare" {}
