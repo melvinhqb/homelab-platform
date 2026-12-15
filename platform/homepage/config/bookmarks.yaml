@@ -1,53 +1,51 @@
 # Plain links. Reference: https://gethomepage.dev/configs/bookmarks/
-# custom.css shows them as text: Mello puts text first, icons are dropped.
 
-- Raccourcis:
-    - homelab-platform:
-        - id: bm-homelab
-          abbr: HP
-          href: https://github.com/melvinhqb/homelab-platform
-          description: Le dépôt
-    - Pull requests:
-        - id: bm-pulls
-          abbr: PR
-          href: https://github.com/pulls
-          description: À relire
-    - Cloudflare:
-        - id: bm-cloudflare
-          abbr: CF
-          href: https://dash.cloudflare.com
-          description: DNS
-    # Ends the Authelia session: Homepage, Traefik and every service behind
-    # Authelia are logged out. ArgoCD keeps its own session until its token
-    # expires (1 hour at most); logging out of ArgoCD logs out everything.
-    - Se déconnecter:
-        - id: bm-logout
-          abbr: ⏻
+# Ends the Authelia session: Homepage, Traefik and every service behind
+# Authelia are logged out. ArgoCD keeps its own session until its token
+# expires (1 hour at most); logging out of ArgoCD logs out everything.
+- Session:
+    - Log out:
+        - icon: mdi-logout
           href: https://auth.home.melvinhqb.com/logout?rd=https%3A%2F%2Fhome.melvinhqb.com%2F
-          description: Partout
 
-- Plus de liens:
+- Code:
+    - homelab-platform:
+        - icon: github.svg
+          href: https://github.com/melvinhqb/homelab-platform
+    - shortlink:
+        - icon: github.svg
+          href: https://github.com/melvinhqb/shortlink
+    - Pull requests:
+        - icon: mdi-source-pull
+          href: https://github.com/pulls
+    - Actions:
+        - icon: github.svg
+          href: https://github.com/melvinhqb/homelab-platform/actions
+    - Packages (GHCR):
+        - icon: mdi-package-variant-closed
+          href: https://github.com/melvinhqb?tab=packages
+
+- Cloud:
+    - Cloudflare:
+        - icon: cloudflare.svg
+          href: https://dash.cloudflare.com
+    - Docker Hub:
+        - icon: docker.svg
+          href: https://hub.docker.com
+
+- Docs:
     - Homepage:
-        - abbr: HP
+        - icon: homepage.png
           href: https://gethomepage.dev
     - ArgoCD:
-        - abbr: AR
+        - icon: argo-cd.svg
           href: https://argo-cd.readthedocs.io
     - k3s:
-        - abbr: K3
+        - icon: k3s.svg
           href: https://docs.k3s.io
     - Proxmox VE:
-        - abbr: PX
+        - icon: proxmox.svg
           href: https://pve.proxmox.com/pve-docs/
     - SOPS:
-        - abbr: SO
+        - icon: mdi-lock-outline
           href: https://getsops.io/docs/
-    - shortlink:
-        - abbr: SL
-          href: https://github.com/melvinhqb/shortlink
-    - Actions:
-        - abbr: GA
-          href: https://github.com/melvinhqb/homelab-platform/actions
-    - Docker Hub:
-        - abbr: DH
-          href: https://hub.docker.com

@@ -1,10 +1,11 @@
 /*
- * Mello look for Homepage, layer 2 (see docs/runbooks/homepage.md).
+ * Mello look for Homepage (see docs/runbooks/homepage.md).
  * Reference: https://gethomepage.dev/configs/custom-css-js/
  *
- * Values come from the Mello tokens, light theme "Papier". The Tailwind
- * classes of Homepage are only matched where no stable hook exists: prefer
- * the ids set in services.yaml and the *-name / service-* classes.
+ * Styling only: the content stays in services.yaml, bookmarks.yaml and
+ * widgets.yaml. Values come from the Mello tokens, light theme "Papier".
+ * Prefer the stable hooks (ids, service-*, bookmark-*, information-widget-*)
+ * to the Tailwind classes, which change between Homepage versions.
  *
  * This file is public even when Homepage auth is on: no secret, no URL.
  */
@@ -66,11 +67,10 @@
 
   --m-serif: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
   --m-sans: "IBM Plex Sans", "Segoe UI", Calibri, system-ui, sans-serif;
-  --m-mono: "IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
 }
 
 /* The stone palette, repainted with the Mello neutrals: every theme-* class
-   of Homepage (texts, hovers, scrollbars) follows. 50 is the page. */
+   of Homepage (texts, hovers, scrollbars, mdi icons) follows. 50 is the page. */
 html.theme-stone {
   --color-50: 247 244 238;
   --color-100: 252 250 246;
@@ -99,7 +99,8 @@ body {
 }
 
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+input:focus-visible {
   outline: 2px solid var(--m-accent);
   outline-offset: 2px;
 }
@@ -116,7 +117,7 @@ button:focus-visible {
 }
 
 #information-widgets {
-  margin-top: var(--m-space-6) !important;
+  margin-top: var(--m-space-5) !important;
   padding: 0 12px;
 }
 
@@ -127,74 +128,148 @@ button:focus-visible {
   padding: 0 var(--m-space-2);
 }
 
-/* ---------- Header: greeting, date, status sentence */
+/* ---------- Header: date and search on one line, cluster below */
 #widgets-wrap {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--m-space-2);
-}
-
-.information-widget-greeting {
-  align-self: flex-start !important;
+  flex-wrap: wrap;
+  gap: var(--m-space-3);
 }
 
 #information-widgets-right {
+  order: 1;
+  flex-basis: 100%;
   margin: 0;
-  justify-content: flex-start;
+  justify-content: space-between !important;
+  align-items: center;
+  gap: var(--m-space-3);
 }
 
-.information-widget-greeting span {
-  font: 600 48px/52px var(--m-serif);
-  letter-spacing: -0.01em;
-  color: var(--m-ink);
-  margin: 0;
+.information-widget-kubernetes {
+  order: 2;
+  flex-basis: 100%;
+  align-self: flex-start !important;
+  padding-top: var(--m-space-3);
+  border-top: 1px solid var(--m-line);
 }
 
-.information-widget-datetime span,
-#information-widgets-right span {
-  font: 400 16px/26px var(--m-sans);
+/* The date is the title of the page. */
+.information-widget-datetime > div {
+  justify-content: flex-start !important;
+}
+
+.information-widget-datetime span {
+  font: 600 32px/38px var(--m-serif) !important;
+  color: var(--m-ink) !important;
+  font-variant-numeric: normal;
+}
+
+.information-widget-datetime span::first-letter {
+  text-transform: uppercase;
+}
+
+.information-widget-search {
+  flex-grow: 0 !important;
+  width: 300px;
+  max-width: 100%;
+}
+
+.information-widget-search input {
+  background: var(--m-surface-0) !important;
+  border: 1px solid var(--m-line) !important;
+  border-radius: var(--m-radius-sm) !important;
+  font: 400 14px/20px var(--m-sans) !important;
+  color: var(--m-ink) !important;
+  box-shadow: none !important;
+}
+
+.information-widget-search input::placeholder {
+  color: var(--m-ink-muted) !important;
+}
+
+.information-widget-search input:focus {
+  border-color: var(--m-accent) !important;
+  --tw-ring-color: transparent !important;
+}
+
+.information-widget-search button,
+.information-widget-search [role="button"] {
+  background: transparent !important;
+  color: var(--m-ink-muted) !important;
+}
+
+/* Cluster and nodes: three meters side by side, hairline separators. */
+.information-widget-kubernetes > div {
+  align-self: flex-start !important;
+}
+
+.information-widget-kubernetes,
+.information-widget-kubernetes > div,
+.information-widget-kubernetes > div > div > div {
+  justify-content: flex-start !important;
+}
+
+.information-widget-kubernetes > div > div {
+  margin: 0 !important;
+  padding: 0 var(--m-space-4) 0 0;
+  align-self: flex-start !important;
+}
+
+.information-widget-kubernetes > div > div + div {
+  padding-left: var(--m-space-4);
+  border-left: 1px solid var(--m-line);
+}
+
+.information-widget-kubernetes svg {
   color: var(--m-ink-muted);
 }
 
-#information-widgets-right .information-widget-datetime > div {
-  justify-content: flex-start;
-}
-
-/* Added by custom.js under the greeting. */
-#mello-status {
-  flex-basis: 100%;
-  display: flex;
-  align-items: center;
-  gap: var(--m-space-2);
-  margin-top: var(--m-space-3);
-  font: 400 16px/26px var(--m-sans);
+.information-widget-kubernetes .text-xs {
+  font: 400 13px/20px var(--m-sans) !important;
   color: var(--m-ink);
+  font-variant-numeric: tabular-nums;
 }
 
-#mello-status::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--m-accent);
+.information-widget-kubernetes .min-w-\[85px\] {
+  min-width: 120px;
 }
 
-#mello-status[data-state="attention"]::before {
-  background: var(--m-alert);
+/* Node name: a label under the meters. */
+.information-widget-kubernetes .pt-1.text-center {
+  font: 600 11px/16px var(--m-sans) !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: left !important;
+  color: var(--m-ink-muted) !important;
+  padding-top: var(--m-space-1) !important;
 }
 
-#mello-status[data-state="waiting"]::before {
-  background: var(--m-line);
+/* Meter: a hairline track with an ink-blue fill, square ends. */
+.information-widget-kubernetes .rounded-full.h-1 {
+  height: 3px;
+  border-radius: 0;
+  background: var(--m-line) !important;
+  margin: 2px 0 var(--m-space-1);
+}
+
+.information-widget-kubernetes .rounded-full.h-1 > div {
+  height: 3px;
+  border-radius: 0;
+  background: var(--m-accent) !important;
 }
 
 @media (max-width: 640px) {
-  #information-widgets {
-    margin-top: var(--m-space-5) !important;
+  .information-widget-datetime span {
+    font-size: 24px !important;
+    line-height: 30px !important;
   }
 
-  .information-widget-greeting span {
-    font-size: 32px;
-    line-height: 38px;
+  .information-widget-search {
+    width: 100%;
+  }
+
+  /* The meters stack: no separator, one under the other. */
+  .information-widget-kubernetes > div > div + div {
+    padding-left: 0;
+    border-left: 0;
   }
 }
 
@@ -205,7 +280,12 @@ button:focus-visible {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--m-accent) !important;
+}
+
+.services-group > button,
+.bookmark-group > button {
   padding-bottom: var(--m-space-2);
+  align-items: center;
 }
 
 .services-group,
@@ -215,21 +295,26 @@ button:focus-visible {
 
 .service-group-icon,
 .bookmark-group-icon {
-  display: none;
+  width: 16px !important;
+  height: 16px !important;
+  margin-right: var(--m-space-2) !important;
 }
 
-/* The chevron stays visible: a folded group ("Plus de liens") must look
-   foldable without hovering. */
+.service-group-icon > div,
+.bookmark-group-icon > div {
+  background: var(--m-accent) !important;
+}
+
+/* The chevron stays visible: a group looks foldable without hovering. */
 .services-group > button > svg,
 .bookmark-group > button > svg {
   opacity: 1 !important;
-  color: var(--m-ink-muted) !important;
+  color: var(--m-ink-subtle) !important;
   font-size: 16px;
   margin-left: var(--m-space-2) !important;
-  margin-bottom: var(--m-space-2);
 }
 
-/* ---------- Service cards: hairline, sharp-ish, no shadow, no blur */
+/* ---------- Service cards: hairline, no shadow */
 .service-card {
   background: var(--m-surface-0) !important;
   border: 1px solid var(--m-line);
@@ -256,15 +341,31 @@ button:focus-visible {
   margin-top: 2px;
 }
 
-/* Brand logos in ink, not in their colours: one colour per page. */
-.service-icon img,
-.service-icon svg {
+/* Brand logos in grey: one colour per page, the accent. */
+.service-icon img {
   filter: grayscale(1) contrast(1.1);
-  opacity: 0.75;
+  opacity: 0.8;
 }
 
-/* ---------- Figures: no fill, the value speaks, the label whispers */
+/* ---------- Figures: no fill, the value speaks, the label whispers.
+   An even grid: 1, 2 or 3 figures on one row, 4 as two by two, more in
+   rows of three. */
+.service-container {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.service-container:not(:has(> :nth-child(2))) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.service-container:has(> :nth-child(2)):not(:has(> :nth-child(3))),
+.service-container:has(> :nth-child(4)):not(:has(> :nth-child(5))) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .service-block {
+  min-width: 0;
   background: transparent !important;
   border-top: 1px solid var(--m-line);
   border-radius: 0 !important;
@@ -278,17 +379,19 @@ button:focus-visible {
   font: 500 17px/24px var(--m-sans) !important;
   font-variant-numeric: tabular-nums;
   color: var(--m-ink);
+  white-space: nowrap;
 }
 
 .service-block-label {
   font: 600 11px/16px var(--m-sans) !important;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--m-ink-muted);
   opacity: 1 !important;
+  white-space: nowrap;
 }
 
-/* ---------- Status dots: the accent when awake, a muted red when asleep */
+/* ---------- Status dots: the accent when up, a muted red when down */
 .service-tag .rounded-full {
   width: 8px;
   height: 8px;
@@ -306,8 +409,7 @@ button:focus-visible {
   background-color: var(--m-warn);
 }
 
-/* Widget errors: a quiet line instead of a red box. The details stay one
-   click away. */
+/* Widget errors: a quiet line instead of a red box, details one click away. */
 .service-card details summary {
   background: var(--m-surface-200) !important;
   color: var(--m-alert) !important;
@@ -332,9 +434,11 @@ button:focus-visible {
   color: var(--m-ink) !important;
 }
 
-/* ---------- Bookmarks: text links, no icon */
-.bookmark-icon {
-  display: none !important;
+/* ---------- Bookmarks: four columns of text links, small grey icons */
+#layout-groups .bookmark-group,
+#bookmarks .bookmark-group {
+  flex: 1 1 25%;
+  min-width: 200px;
 }
 
 .bookmark a,
@@ -349,7 +453,24 @@ button:focus-visible {
   border-bottom-color: var(--m-accent);
 }
 
+.bookmark-icon {
+  background: transparent !important;
+  width: 28px !important;
+  justify-content: flex-start !important;
+}
+
+.bookmark-icon > div {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+.bookmark-icon img {
+  filter: grayscale(1);
+  opacity: 0.7;
+}
+
 .bookmark-name {
+  white-space: nowrap;
   font: 500 14px/20px var(--m-sans) !important;
   color: var(--m-ink);
   padding-left: 0 !important;
@@ -360,13 +481,12 @@ button:focus-visible {
 }
 
 .bookmark-description {
-  font: 400 14px/20px var(--m-sans) !important;
+  font: 400 13px/20px var(--m-sans) !important;
   color: var(--m-ink-muted) !important;
 }
 
-/* ---------- Quick launch: a sheet of paper, not a floating box */
-dialog,
-[role="dialog"] .bg-theme-50 {
+/* ---------- Quick launch */
+dialog {
   font-family: var(--m-sans);
 }
 

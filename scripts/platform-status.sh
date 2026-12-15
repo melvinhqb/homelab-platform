@@ -109,9 +109,9 @@ expect "$r" "https://auth.$domain/*" "Proxmox logs in with Authelia" "Proxmox lo
 
 widgets=$(kubectl -n homepage exec deploy/homepage -- node -e '
 const h = {headers: {host: "'"$domain"'"}};
-const w = {ArgoCD: "group=Les%20coulisses&service=ArgoCD&index=0&endpoint=applications",
-  Proxmox: "group=Les%20coulisses&service=Proxmox&index=0&endpoint=cluster/resources",
-  Traefik: "group=Les%20coulisses&service=Traefik&index=0&endpoint=overview"};
+const w = {ArgoCD: "group=Platform&service=ArgoCD&index=0&endpoint=applications",
+  Proxmox: "group=Infrastructure&service=Proxmox&index=0&endpoint=cluster/resources",
+  Traefik: "group=Platform&service=Traefik&index=0&endpoint=overview"};
 Promise.all(Object.entries(w).map(([n, q]) => fetch("http://localhost:3000/api/services/proxy?" + q, h)
   .then(r => n + "=" + r.status).catch(() => n + "=error"))).then(x => console.log(x.join(" ")))' 2>/dev/null)
 for w in ArgoCD Proxmox Traefik; do

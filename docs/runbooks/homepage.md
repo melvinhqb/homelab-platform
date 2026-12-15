@@ -6,9 +6,9 @@
 | --- | --- |
 | `config/services.yaml` | Service tiles, with their widgets and pod states |
 | `config/bookmarks.yaml` | Plain links |
-| `config/widgets.yaml` | Top of the page: greeting and date |
+| `config/widgets.yaml` | Top bar: cluster resources, date, search |
 | `config/settings.yaml` | Title, theme, layout of the groups |
-| `config/custom.css`, `config/custom.js` | The Mello look: colours, type, greeting, status sentence |
+| `config/custom.css` | The Mello look: colours, type, layout |
 | `mello/` | Fonts and favicon, served under `/mello/` |
 | `secret.sops.yaml` | `HOMEPAGE_VAR_*` values: API tokens and LAN addresses |
 
@@ -16,26 +16,15 @@ Every change to `config/` produces a new ConfigMap name, so ArgoCD rolls the pod
 
 ## The Mello look
 
-The page wears Mello, the personal design system: cream paper, ink, one blue accent, serif titles. The intent: a calm start page that answers "do I have anything to do?" first, then opens a service in two seconds. Homepage stays untouched; only its surface changes, in layers, and a layer is used only when the one before is not enough.
+The page wears Mello, the personal design system: cream paper, ink, one blue accent, serif titles, hairlines instead of shadows. Only the look comes from Mello: the content of the page (services, figures, links, groups) stays in the YAML files and does not depend on it.
 
-| Layer | What | Where |
-| --- | --- | --- |
-| 1. Settings | Fixed light theme, hairline cards, dots for status, groups and figures | `config/*.yaml` |
-| 2. Skin | Mello colours and type, greeting by the hour, status sentence | `config/custom.css`, `config/custom.js` |
-| 3. Patches | A display component CSS cannot reach, on a fork rebased on release tags | not used |
+- **`settings.yaml`** sets the base: fixed light theme, `stone` palette, clean header, hairline cards, refined figures, status dots, Mello favicon.
+- **`custom.css`** does the rest: it repaints the `stone` palette with the Mello neutrals, so every Homepage text and hover follows, then sets the type, a 1040px column, the header (date as title, search on its right, cluster meters below), label-style group titles, grey logos, figures in an even grid, quiet widget errors and bookmarks as text links.
+- **The fonts** (Source Serif 4 and IBM Plex Sans, Latin subset, SIL Open Font License) come from [Fontsource](https://fontsource.org) and are served by Homepage itself from `mello/`: the page makes no request to a font CDN.
 
-Rules that keep the page calm:
+`custom.css` targets the stable hooks (`service-*`, `bookmark-*`, `information-widget-*`) rather than the Tailwind classes, which change between versions. It holds no secret and no URL: Homepage serves it without login when its own auth is on.
 
-- **Groups by use, in plain words**: "Mes projets", "Les coulisses", never "Platform" or "Apps".
-- **One to three figures per tile**, picked with `fields`. The tile summarises; the click opens the tool.
-- **Human words**: a service is *réveillé* or *endormi*. The sentence under the date reads the status dots: "Tout est réveillé." or "Proxmox dort."
-- **Every tile has an `id`**: `custom.css` and `custom.js` target ids and the `service-*` classes, not the Tailwind classes, which change between versions.
-- **No colour but the accent**: brand logos are shown in grey, a dot is blue when awake and red when asleep.
-- **`custom.css` holds no secret and no URL**: Homepage serves it without login when its own auth is on.
-
-`custom.css` repaints the `stone` palette with the Mello neutrals, so every Homepage text and hover follows. The fonts (Source Serif 4 and IBM Plex Sans, Latin subset, SIL Open Font License) come from [Fontsource](https://fontsource.org) and are served by Homepage itself: the page makes no request to a font CDN. IBM Plex Mono ships with Homepage.
-
-After a Homepage upgrade, preview the page (see below) and check the header, the cards and the status sentence: layer 2 relies on the page structure.
+After a Homepage upgrade, preview the page (see below) and check the header, the cards and the bookmarks: the CSS relies on the page structure.
 
 ## Reach the page from the LAN
 
@@ -93,7 +82,7 @@ Replace the values, save, then commit and open a PR. The Secret carries `kustomi
   metadata:
     annotations:
       gethomepage.dev/enabled: "true"
-      gethomepage.dev/group: Mes projets
+      gethomepage.dev/group: Apps
       gethomepage.dev/name: Grafana
       gethomepage.dev/icon: grafana.svg
       gethomepage.dev/description: Dashboards

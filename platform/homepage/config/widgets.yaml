@@ -1,14 +1,25 @@
-# Top of the page. Reference: https://gethomepage.dev/widgets/
-#
-# Only a greeting and the date: custom.js picks "Bonjour" or "Bonsoir" by the
-# hour and adds the status sentence under it.
+# Top bar. Reference: https://gethomepage.dev/widgets/
 
-- greeting:
-    text_size: 4xl
-    text: Bonjour, Melvin.
+- kubernetes:
+    cluster:
+      show: true
+      cpu: true
+      memory: true
+      showLabel: true
+      label: k3s
+    nodes:
+      show: true
+      cpu: true
+      memory: true
+      showLabel: true
 
 - datetime:
-    text_size: md
-    locale: fr
+    text_size: xl
     format:
       dateStyle: full
+      timeStyle: short
+      hour12: false
+
+- search:
+    provider: duckduckgo
+    target: _blank

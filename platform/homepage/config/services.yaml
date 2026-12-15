@@ -4,45 +4,14 @@
 # (../secret.sops.yaml): API tokens, and the LAN addresses, which are kept
 # out of this public repository like the Ansible inventory.
 #
-# Mello rules (see docs/runbooks/homepage.md):
-# - grouped by use, in plain words, never by technology;
-# - one to three figures per tile, picked with `fields`: the tile summarises,
-#   the click opens the tool;
-# - every tile has a stable `id`, the hook for custom.css and custom.js.
-#
-# `namespace` + `app` give the dot of the pods labelled
-# app.kubernetes.io/name=<app>. `siteMonitor` is checked from inside the
-# cluster.
+# `namespace` + `app` show the state of the pods labelled
+# app.kubernetes.io/name=<app>, and `showStats` their CPU and memory.
+# `siteMonitor` is checked from inside the cluster.
 
-- Mes projets:
-    - Shortlink:
-        id: shortlink
-        icon: mdi-link-variant
-        description: Raccourcisseur de liens
-        href: https://github.com/melvinhqb/shortlink
-        namespace: shortlink
-        app: shortlink
-        # Spring Boot Actuator, on the management port (never routed outside).
-        # Its health includes the PostgreSQL connection.
-        widget:
-          type: customapi
-          url: http://shortlink.shortlink.svc:8081/actuator/health
-          mappings:
-            - field: status
-              label: État
-              remap:
-                - value: UP
-                  to: Réveillé
-                - value: DOWN
-                  to: Endormi
-                - any: true
-                  to: À vérifier
-
-- Les coulisses:
+- Infrastructure:
     - Proxmox:
-        id: proxmox
         icon: proxmox.svg
-        description: Les machines virtuelles
+        description: Hypervisor, hosts the k3s VMs
         href: "{{HOMEPAGE_VAR_PROXMOX_URL}}"
         siteMonitor: "{{HOMEPAGE_VAR_PROXMOX_URL}}"
         widget:
@@ -52,45 +21,84 @@
           username: "{{HOMEPAGE_VAR_PROXMOX_TOKEN_ID}}"
           password: "{{HOMEPAGE_VAR_PROXMOX_TOKEN_SECRET}}"
           node: pve
-          fields: ["proxmox.vms", "resources.cpu", "resources.mem"]
+    - Router:
+        icon: mdi-router-wireless
+        description: Internet box, LAN gateway and DNS
+        href: "{{HOMEPAGE_VAR_ROUTER_URL}}"
+        siteMonitor: "{{HOMEPAGE_VAR_ROUTER_URL}}"
+
+- Platform:
     - ArgoCD:
-        id: argocd
         icon: argo-cd.svg
-        description: Déploie tout depuis Git
+        description: GitOps, deploys everything from Git
         # Starts the Authelia login directly: with an Authelia session, ArgoCD
         # opens already logged in, without its login page.
         href: https://argocd.home.melvinhqb.com/auth/login?return_url=https%3A%2F%2Fargocd.home.melvinhqb.com%2Fapplications
         namespace: argocd
         app: argocd-server
+        showStats: true
         widget:
           type: argocd
           url: https://argocd-server.argocd.svc
           # Token of the read-only `homepage` account (platform/argocd).
           key: "{{HOMEPAGE_VAR_ARGOCD_TOKEN}}"
-          fields: ["apps", "outOfSync"]
+          fields: ["apps", "synced", "outOfSync", "healthy"]
     - Traefik:
-        id: traefik
         icon: traefik.svg
-        description: L'aiguillage des adresses
+        description: Ingress controller bundled with k3s
         href: https://traefik.home.melvinhqb.com
         namespace: kube-system
         app: traefik
+        showStats: true
         widget:
           type: traefik
           # In-cluster API Service (platform/traefik), not behind Authelia.
           url: http://traefik-api.kube-system.svc:8080
-          fields: ["routers"]
     - Authelia:
-        id: authelia
         icon: authelia.svg
-        description: Connexion et double facteur
+        description: Single sign-on, second factor, log out
         href: https://auth.home.melvinhqb.com
         namespace: authelia
         app: authelia
+        showStats: true
         siteMonitor: http://authelia.authelia.svc/api/health
-    - Box internet:
-        id: router
-        icon: mdi-router-wireless
-        description: Le réseau de la maison
-        href: "{{HOMEPAGE_VAR_ROUTER_URL}}"
-        siteMonitor: "{{HOMEPAGE_VAR_ROUTER_URL}}"
+    - Homepage:
+        icon: homepage.png
+        description: This page
+        href: https://github.com/melvinhqb/homelab-platform/tree/main/platform/homepage
+        namespace: homepage
+        app: homepage
+        showStats: true
+
+- Apps:
+    - Shortlink:
+        icon: mdi-link-variant
+        description: URL shortener (Spring Boot)
+        href: https://github.com/melvinhqb/shortlink
+        namespace: shortlink
+        app: shortlink
+        showStats: true
+        siteMonitor: http://shortlink.shortlink.svc:8081/actuator/health
+        # Spring Boot Actuator, on the management port (never routed outside).
+        widgets:
+          - type: customapi
+            url: http://shortlink.shortlink.svc:8081/actuator/health
+            mappings:
+              - field: status
+                label: Health
+          - type: customapi
+            url: http://shortlink.shortlink.svc:8081/actuator/info
+            mappings:
+              - field:
+                  build: version
+                label: Version
+              - field:
+                  build: time
+                label: Built
+                format: relativeDate
+    - PostgreSQL:
+        icon: postgres.svg
+        description: Shortlink database
+        namespace: shortlink
+        app: postgres
+        showStats: true
