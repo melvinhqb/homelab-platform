@@ -107,7 +107,7 @@ identity_providers:
       # Proxmox: https://www.authelia.com/integration/openid-connect/clients/proxmox/
       # The realm on the Proxmox side is set by `make proxmox-sso`. Proxmox
       # sends the address it was opened with as redirect URI: SSO only works
-      # from https://pve.home.melvinhqb.com:8006, not from the IP address.
+      # from https://pve.home.melvinhqb.com (through Traefik).
       - client_id: proxmox
         client_name: Proxmox VE
         client_secret: {{ secret "/secrets/proxmox-client-secret-digest" | msquote }}
@@ -119,7 +119,7 @@ identity_providers:
         pkce_challenge_method: S256
         claims_policy: proxmox
         redirect_uris:
-          - https://pve.home.melvinhqb.com:8006
+          - https://pve.home.melvinhqb.com
         scopes: [openid, profile, email, groups]
         response_types: [code]
         grant_types: [authorization_code]

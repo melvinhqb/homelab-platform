@@ -68,6 +68,6 @@ variable "lan_subdomain" {
 }
 
 variable "proxmox_host_ip" {
-  description = "LAN address of the Proxmox host, published as pve.<lan_subdomain>.<dns_zone>"
+  description = "LAN address of the Proxmox host, published as pve-host.<lan_subdomain>.<dns_zone>"
   type        = string
 }

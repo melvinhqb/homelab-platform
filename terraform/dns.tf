@@ -39,13 +39,13 @@ resource "cloudflare_dns_record" "lan_root" {
   comment = "LAN ingress on ${each.key}, managed by Terraform (homelab-platform)"
 }
 
-# The Proxmox host itself: more specific than the wildcard, so
-# pve.home.melvinhqb.com leads to Proxmox (port 8006), not to the k3s nodes.
-# Single sign-on with Authelia needs this name: Proxmox sends the address it
-# was opened with as OIDC redirect URI.
+# The Proxmox host itself, more specific than the wildcard. Traefik forwards
+# https://pve.home.melvinhqb.com (wildcard, k3s nodes) to this name, port 8006
+# (platform/proxmox). Opened directly, https://pve-host.home.melvinhqb.com:8006
+# is the break-glass access when the cluster is down.
 resource "cloudflare_dns_record" "proxmox" {
   zone_id = data.cloudflare_zone.lab.id
-  name    = "pve.${var.lan_subdomain}.${var.dns_zone}"
+  name    = "pve-host.${var.lan_subdomain}.${var.dns_zone}"
   type    = "A"
   content = var.proxmox_host_ip
   ttl     = 300

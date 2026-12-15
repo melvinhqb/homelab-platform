@@ -1,0 +1,10 @@
+# HTTPS from Traefik to Proxmox, verified: the host's certificate is signed
+# by the Proxmox cluster CA and valid for the name `pve`.
+apiVersion: traefik.io/v1alpha1
+kind: ServersTransport
+metadata:
+  name: proxmox
+spec:
+  serverName: pve
+  rootCAs:
+    - configMap: pve-root-ca
