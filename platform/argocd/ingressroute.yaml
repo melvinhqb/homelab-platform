@@ -1,4 +1,4 @@
-# ArgoCD UI on the LAN: https://argocd.melvinhqb.com (name resolved on the
+# ArgoCD UI on the LAN: https://argocd.home.melvinhqb.com (name resolved on the
 # LAN only, see docs/runbooks/homepage.md). Traefik terminates TLS with its
 # default self-signed certificate, then talks HTTPS to argocd-server, whose
 # certificate is self-signed too: hence the ServersTransport.
@@ -18,7 +18,7 @@ spec:
   entryPoints: ["websecure"]
   routes:
     - kind: Rule
-      match: Host(`argocd.melvinhqb.com`)
+      match: Host(`argocd.home.melvinhqb.com`)
       services:
         - name: argocd-server
           port: 443
@@ -43,7 +43,7 @@ spec:
   entryPoints: ["web"]
   routes:
     - kind: Rule
-      match: Host(`argocd.melvinhqb.com`)
+      match: Host(`argocd.home.melvinhqb.com`)
       middlewares:
         - name: redirect-https
       services:

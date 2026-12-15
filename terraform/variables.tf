@@ -54,3 +54,15 @@ variable "vms" {
     role      = string
   }))
 }
+
+variable "dns_zone" {
+  description = "Cloudflare zone of the lab's host names"
+  type        = string
+  default     = "melvinhqb.com"
+}
+
+variable "lan_subdomain" {
+  description = "Subdomain of the LAN-only names: <service>.<lan_subdomain>.<dns_zone>"
+  type        = string
+  default     = "home"
+}
