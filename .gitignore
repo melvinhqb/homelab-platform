@@ -69,3 +69,7 @@ Thumbs.db
 # --- Generated files with lab details (IPs, user names) ---
 # Rebuild with: make inventory (template: hosts.yml.example)
 ansible/inventory/hosts.yml
+
+# --- Homepage ---
+# Written by a local preview (docs/runbooks/homepage.md)
+platform/homepage/config/logs/

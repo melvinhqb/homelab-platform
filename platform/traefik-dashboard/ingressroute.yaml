@@ -1,0 +1,15 @@
+# Traefik dashboard and API, read-only, on the LAN: http://traefik.melvinhqb.com
+# The second host lets the Homepage widget reach the API from inside the
+# cluster, through the traefik Service.
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: traefik-dashboard
+spec:
+  entryPoints: ["web"]
+  routes:
+    - kind: Rule
+      match: Host(`traefik.melvinhqb.com`) || Host(`traefik.kube-system.svc`)
+      services:
+        - name: api@internal
+          kind: TraefikService

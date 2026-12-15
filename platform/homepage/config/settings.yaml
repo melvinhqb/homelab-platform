@@ -1,0 +1,29 @@
+# Look and layout of the page. Reference: https://gethomepage.dev/configs/settings/
+title: Homelab
+favicon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/homepage.svg
+theme: dark
+color: slate
+headerStyle: boxed
+statusStyle: dot
+hideVersion: true
+language: fr
+# Groups not listed here keep the default style.
+layout:
+  Infrastructure:
+    icon: mdi-server-network
+    style: row
+    columns: 3
+  Platform:
+    icon: mdi-kubernetes
+    style: row
+    columns: 3
+  Apps:
+    icon: mdi-application-brackets
+    style: row
+    columns: 3
+  Code:
+    icon: mdi-github
+  Cloud:
+    icon: mdi-cloud-outline
+  Docs:
+    icon: mdi-book-open-variant
