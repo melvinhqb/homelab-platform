@@ -8,7 +8,7 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
-    - host: homepage.home.melvinhqb.com
+    - host: home.melvinhqb.com
       http:
         paths:
           - path: /

@@ -1,6 +1,6 @@
 # Homepage
 
-[Homepage](https://gethomepage.dev) is the dashboard of the lab, at http://homepage.home.melvinhqb.com. It is reachable from the LAN only. ArgoCD deploys it from [`platform/homepage/`](../../platform/homepage/).
+[Homepage](https://gethomepage.dev) is the dashboard of the lab, at http://home.melvinhqb.com. It is reachable from the LAN only. ArgoCD deploys it from [`platform/homepage/`](../../platform/homepage/).
 
 | File | Contents |
 | --- | --- |
@@ -14,7 +14,7 @@ Every change to `config/` produces a new ConfigMap name, so ArgoCD rolls the pod
 
 ## Reach the page from the LAN
 
-Every device of the home network resolves `*.home.melvinhqb.com` to the k3s nodes: see [LAN names](lan-dns.md). From outside the LAN, the names resolve but lead nowhere.
+Every device of the home network resolves `home.melvinhqb.com` and `*.home.melvinhqb.com` to the k3s nodes: see [LAN names](lan-dns.md). From outside the LAN, the names resolve but lead nowhere.
 
 The browser warns about the ArgoCD certificate: it is Traefik's default self-signed one. Accept it once. Trusted certificates come with cert-manager (see the extensions in the README).
 

@@ -24,3 +24,17 @@ resource "cloudflare_dns_record" "lan_wildcard" {
   proxied = false
   comment = "LAN ingress on ${each.key}, managed by Terraform (homelab-platform)"
 }
+
+# home.melvinhqb.com itself, not covered by the wildcard: the short address
+# of Homepage, the lab's start page.
+resource "cloudflare_dns_record" "lan_root" {
+  for_each = var.vms
+
+  zone_id = data.cloudflare_zone.lab.id
+  name    = "${var.lan_subdomain}.${var.dns_zone}"
+  type    = "A"
+  content = each.value.ip
+  ttl     = 300
+  proxied = false
+  comment = "LAN ingress on ${each.key}, managed by Terraform (homelab-platform)"
+}
